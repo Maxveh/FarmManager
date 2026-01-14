@@ -1,0 +1,260 @@
+﻿@model List<FarmManager.ViewModels.TaskWithSubmissionsViewModel>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .review-container {
+            background-color: #f0f4f8;
+            min-height: 100vh;
+            padding: 2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            background: #ebf8ff;
+            padding: 1rem;
+            border-radius: 8px;
+            color: #3498db;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-header {
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .task-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-name {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .task-body {
+            padding: 1.5rem;
+        }
+
+        .submission-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .review-button {
+            background-color: #3498db;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .review-button:hover {
+            background-color: #2980b9;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff7ed;
+            color: #c2410c;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+            color: #64748b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 1rem;
+        }
+
+        .progress-value {
+            height: 100%;
+            background: #3498db;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="review-container">
+        <div class="dashboard-header">
+            <h1>Task Assessment Dashboard</h1>
+            <p>Review and grade submissions from potential employees</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div>
+                    <h3>Total Tasks</h3>
+                    <p>@Model.Count()</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div>
+                    <h3>Total Submissions</h3>
+                    <p>@Model.Sum(t => t.TotalSubmissions)</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div>
+                    <h3>Pending Review</h3>
+                    <p>@Model.Sum(t => t.UnmarkedSubmissions)</p>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="tasks-grid">
+                @foreach (var task in Model)
+                {
+                    <div class="task-card">
+                        <div class="task-header">
+                            <h2 class="task-title">@task.TaskTitle</h2>
+                            <p class="event-name">@task.EventTitle</p>
+                            @if (task.UnmarkedSubmissions > 0)
+                            {
+                                <span class="status-badge status-pending">
+                                    @task.UnmarkedSubmissions Pending
+                                </span>
+                            }
+                        </div>
+                        <div class="task-body">
+                            <div class="submission-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">@task.TotalSubmissions</div>
+                                    <div class="stat-label">Total Submissions</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">
+                                        @(task.TotalSubmissions - task.UnmarkedSubmissions)
+                                    </div>
+                                    <div class="stat-label">Marked</div>
+                                </div>
+                            </div>
+
+                            <div class="progress-bar">
+                                @{
+                                    var progressPercentage = task.TotalSubmissions > 0 
+                                        ? ((task.TotalSubmissions - task.UnmarkedSubmissions) * 100) / task.TotalSubmissions 
+                                        : 0;
+                                }
+                                <div class="progress-value" style="width: @progressPercentage%"></div>
+                            </div>
+
+                            <a href="@Url.Action("ReviewSubmissions", "Trainer", new { taskId = task.TaskId })" 
+                               class="review-button">
+                                Review Submissions
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h2>No Tasks Available</h2>
+                <p>There are currently no tasks with submissions to review.</p>
+            </div>
+        }
+    </div>
+</body>
+</html>

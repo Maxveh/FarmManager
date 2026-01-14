@@ -1,0 +1,41 @@
+﻿
+@* @model EmploymentOffer
+
+<h2>Employment Contract</h2>
+
+<div>
+    <h4>Please review and sign your contract</h4>
+    <hr />
+    <div>
+        <a href="@Model.ContractPath" target="_blank" class="btn btn-primary">View Contract</a>
+    </div>
+    <br />
+    <form asp-action="UploadSignedContract" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="signedContract">Upload Signed Contract:</label>
+            <input type="file" id="signedContract" name="signedContract" class="form-control-file" required />
+        </div>
+        <button type="submit" class="btn btn-success">Submit Signed Contract</button>
+    </form>
+</div>
+ *@
+
+ @model EmploymentOffer
+<h2>Employment Contract</h2>
+<div>
+    <h4>Please review and sign your contract</h4>
+    <hr />
+    <div>
+        <a asp-action="DownloadContract" asp-route-offerId="@Model.Id" class="btn btn-primary">Download Contract</a>
+        <a asp-action="DownloadOfferLetter" asp-route-offerId="@Model.Id" class="btn btn-info">Download Offer Letter</a>
+    </div>
+    <br />
+    <form asp-action="SignContract" method="post">
+        <input type="hidden" name="offerId" value="@Model.Id" />
+        <div class="form-group">
+            <label for="signature">Electronic Signature (Type your full name):</label>
+            <input type="text" id="signature" name="signature" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-success">Sign Contract</button>
+    </form>
+</div>

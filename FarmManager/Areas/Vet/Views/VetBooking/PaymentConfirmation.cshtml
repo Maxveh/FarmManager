@@ -1,0 +1,87 @@
+﻿@* @model Booking
+
+<h2>Payment Confirmation</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Booking Details</h5>
+        <p>Date: @Model.VetBookingSlot.StartTime.ToString("g")</p>
+        <p>Confirmation Code: @Model.ConfirmationCode</p>
+        <h6>Services:</h6>
+        <ul>
+            @foreach (var service in Model.Services)
+            {
+                <li>
+                    @if (service.VaccineType != null)
+                    {
+                        @service.VaccineType.Name
+                    }
+                    else if (service.CheckupType != null)
+                    {
+                        @service.CheckupType.Name
+                    }
+                    - @service.AnimalCount animals
+                </li>
+            }
+        </ul>
+        <p><strong>Total Cost: $@Model.TotalCost</strong></p>
+        @using (Html.BeginForm("ConfirmPayment", "VetBooking", FormMethod.Post))
+        {
+            @Html.HiddenFor(m => m.Id)
+            <button type="submit" class="btn btn-success">Confirm Payment</button>
+        }
+    </div>
+</div>
+ *@
+ @model Booking
+<h2>Payment Confirmation</h2>
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        Booking information not available. Please try again or contact support.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Booking Details</h5>
+            <p>Date: @(Model.VetBookingSlot?.StartTime.ToString("g") ?? "Not specified")</p>
+            <p>Confirmation Code: @(Model.ConfirmationCode ?? "Not generated")</p>
+            <h6>Services:</h6>
+            @if (Model.Services != null && Model.Services.Any())
+            {
+                <ul>
+                    @foreach (var service in Model.Services)
+                    {
+                        <li>
+                            @if (service.VaccineType != null)
+                            {
+                                @service.VaccineType.Name
+                            }
+                            else if (service.CheckupType != null)
+                            {
+                                @service.CheckupType.Name
+                            }
+                            else
+                            {
+                                <span>Unknown service</span>
+                            }
+                            - @service.AnimalCount animals - $@(((service.VaccineType?.Cost ?? service.CheckupType?.Cost ?? 0) * service.AnimalCount).ToString("F2"))
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p>No services selected.</p>
+            }
+            <p><strong>Total Cost: $@Model.TotalCost.ToString("F2")</strong></p>
+            @using (Html.BeginForm("ConfirmPayment", "VetBooking", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.Id)
+                <button type="submit" class="btn btn-success">Confirm Payment</button>
+            }
+        </div>
+    </div>
+}

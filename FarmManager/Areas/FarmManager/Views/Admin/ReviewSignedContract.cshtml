@@ -1,0 +1,33 @@
+﻿@model FarmManager.ViewModels.ReviewSignedContractViewModel
+
+<h2>Review Signed Contract</h2>
+
+<div>
+    <h4>Employee: @Model.EmployeeName</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Email:</dt>
+        <dd class="col-sm-9">@Model.EmployeeEmail</dd>
+
+        <dt class="col-sm-3">Position:</dt>
+        <dd class="col-sm-9">@Model.Position</dd>
+
+        <dt class="col-sm-3">Salary:</dt>
+        <dd class="col-sm-9">@Model.Salary.ToString("C")</dd>
+
+        <dt class="col-sm-3">Offer Date:</dt>
+        <dd class="col-sm-9">@Model.OfferDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Contract Signed Date:</dt>
+        <dd class="col-sm-9">@Model.ContractSignedDate.ToShortDateString()</dd>
+    </dl>
+
+    <div>
+        <a href="@Model.SignedContractPath" target="_blank" class="btn btn-primary">View Signed Contract</a>
+    </div>
+    <br />
+    <form asp-action="ApproveContract" method="post">
+        <input type="hidden" name="offerId" value="@Model.OfferId" />
+        <button type="submit" class="btn btn-success">Approve Contract</button>
+    </form>
+</div>

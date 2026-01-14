@@ -1,0 +1,48 @@
+﻿@model FarmManager.ViewModels.EditContractViewModel
+@{
+    ViewData["Title"] = "Edit Contract";
+}
+
+<h2>Edit Contract for @Model.EmployeeName</h2>
+
+<form asp-action="EditContract" method="post">
+    <input type="hidden" asp-for="OfferId" />
+
+    <div class="form-group">
+        <label asp-for="Position"></label>
+        <input asp-for="Position" class="form-control" />
+        <span asp-validation-for="Position" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Salary"></label>
+        <input asp-for="Salary" class="form-control" />
+        <span asp-validation-for="Salary" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StartDate"></label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AdditionalTerms"></label>
+        <textarea asp-for="AdditionalTerms" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="AdditionalTerms" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OfferLetterContent"></label>
+        <textarea asp-for="OfferLetterContent" class="form-control" rows="10"></textarea>
+        <span asp-validation-for="OfferLetterContent" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ContractContent"></label>
+        <textarea asp-for="ContractContent" class="form-control" rows="10"></textarea>
+        <span asp-validation-for="ContractContent" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>

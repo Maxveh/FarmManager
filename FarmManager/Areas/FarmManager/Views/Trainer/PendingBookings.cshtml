@@ -1,0 +1,140 @@
+﻿@model IEnumerable<TrainerAvailability>
+@{
+    ViewData["Title"] = "Pending Training Requests";
+}
+
+<div class="training-dashboard" style="background-color: #f8f9fa; padding: 2rem; min-height: 100vh;">
+    <div class="container">
+        <!-- Header Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="display-4 text-primary">Pending Training Requests</h1>
+                        <p class="text-muted">Review and manage upcoming poultry farming training sessions</p>
+                    </div>
+                    <div class="stats-card bg-white p-3 rounded shadow-sm">
+                        <div class="d-flex gap-4">
+                            <div class="text-center">
+                                <h5 class="text-primary mb-1">@Model.Count()</h5>
+                                <small class="text-muted">Pending</small>
+                            </div>
+                            <div class="text-center">
+                                <h5 class="text-success mb-1">@DateTime.Now.ToString("MMM yyyy")</h5>
+                                <small class="text-muted">Period</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training Cards -->
+        <div class="row">
+            @foreach (var availability in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow-sm h-100 border-0">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">@availability.BookedEvent.Title</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info mb-2">Poultry Training</span>
+                                <h6 class="text-muted mb-2">Session Details</h6>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                    <span>@availability.BookedEvent.StartDateTime.ToString("dddd, MMMM dd, yyyy")</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-clock text-primary me-2"></i>
+                                    <span>@availability.BookedEvent.StartDateTime.ToString("HH:mm") - @availability.BookedEvent.EndDateTime.ToString("HH:mm")</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-users text-primary me-2"></i>
+                                    <span>Expected Attendees: @availability.BookedEvent.Capacity</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <h6 class="text-muted mb-2">Training Focus Areas</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Poultry Health Management</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Feed Formulation</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Biosecurity Measures</li>
+                                </ul>
+                            </div>
+
+                            <div class="mb-3">
+                                <h6 class="text-muted mb-2">Venue Information</h6>
+                                <p class="mb-1"><i class="fas fa-map-marker-alt text-primary me-2"></i>@availability.BookedEvent.Location</p>
+                                <p class="small text-muted mb-0">Facility capacity: @availability.BookedEvent.Capacity persons</p>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="training-status">
+                                    <span class="badge bg-warning">Pending Approval</span>
+                                </div>
+                                <div class="action-buttons">
+                                    <form asp-action="ApproveBooking" method="post" class="d-inline">
+                                        <input type="hidden" name="availabilityId" value="@availability.Id" />
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            <i class="fas fa-check me-1"></i> Approve
+                                        </button>
+                                    </form>
+                                    <form asp-action="DeclineBooking" method="post" class="d-inline">
+                                        <input type="hidden" name="availabilityId" value="@availability.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-times me-1"></i> Decline
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .training-dashboard {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .card-header {
+        border-bottom: none;
+        background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+    }
+
+    .action-buttons form {
+        display: inline-block;
+    }
+
+    .action-buttons button {
+        transition: all 0.2s ease-in-out;
+    }
+
+        .action-buttons button:hover {
+            transform: scale(1.05);
+        }
+
+    .stats-card {
+        background: linear-gradient(45deg, #ffffff, #f8f9fa);
+        border-left: 4px solid #0d6efd;
+    }
+</style>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />

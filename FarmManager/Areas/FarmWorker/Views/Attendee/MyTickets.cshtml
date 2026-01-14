@@ -1,0 +1,258 @@
+﻿@model IEnumerable<Ticket>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #2c5364 0%, #203a43 50%, #0f2027 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+            color: #333;
+        }
+
+        .tickets-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .ticket-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ticket-header {
+            background: linear-gradient(45deg, #1cb5e0 0%, #000851 100%);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .ticket-body {
+            padding: 1.5rem;
+        }
+
+        .event-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .qr-section {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #1cb5e0, #000851);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e9ecef;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badge-upcoming {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .important-note {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-radius: 10px;
+        }
+
+        .event-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1cb5e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="tickets-container">
+        <div class="page-header">
+            <h1>My Training Events</h1>
+            <p>Manage your upcoming and past poultry farming training sessions</p>
+        </div>
+
+        <div class="important-note">
+            <h4>🎓 Important Information</h4>
+            <p>Remember to complete all assigned tasks before the event date to qualify for employment opportunities. Your QR code will be scanned at the venue for attendance verification.</p>
+        </div>
+
+        <div class="tickets-grid">
+            @foreach (var ticket in Model)
+            {
+                var isUpcoming = ticket.Event.StartDateTime > DateTime.Now;
+                var isCompleted = ticket.Event.EndDateTime < DateTime.Now;
+                
+                <div class="ticket-card">
+                    <div class="ticket-header">
+                        <h2>@ticket.Event.Title</h2>
+                        @if (isUpcoming)
+                        {
+                            <span class="status-badge badge-upcoming">Upcoming</span>
+                        }
+                        else if (isCompleted)
+                        {
+                            <span class="status-badge badge-completed">Completed</span>
+                        }
+                    </div>
+
+                    <div class="ticket-body">
+                        <div class="event-info">
+                            <div class="info-item">
+                                <i class="far fa-calendar"></i>
+                                <span>@ticket.Event.StartDateTime.ToString("dddd, MMMM d, yyyy h:mm tt")</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>@ticket.Event.Location</span>
+                            </div>
+                        </div>
+
+                        <div class="event-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">@((ticket.Event.EndDateTime - ticket.Event.StartDateTime).TotalHours)h</div>
+                                <div>Duration</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">@(isUpcoming ? (ticket.Event.StartDateTime - DateTime.Now).Days : 0)</div>
+                                <div>Days Left</div>
+                            </div>
+                        </div>
+
+                        <div class="qr-section">
+                            <h4>Entry Pass</h4>
+                            <div class="qr-code">
+                                <img src="@Url.Content($"~/qrcodes/{ticket.QRCodePath}")" 
+                                     alt="Ticket QR Code" width="150" height="150" />
+                            </div>
+                            <p class="text-muted">Present this QR code at the venue</p>
+                        </div>
+
+                        <div class="action-buttons">
+                            @if (isUpcoming)
+                            {
+                                <a asp-action="MyTasks" asp-route-eventId="@ticket.Event.Tasks"
+                                   class="btn btn-primary">Complete Pre-Training Task</a>
+                            }
+                            @if (isCompleted)
+                            {
+                                <a asp-action="RateEvent" asp-route-eventId="@ticket.EventId" 
+                                   class="btn btn-secondary">Rate & Review</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div style="text-align: center; color: white; margin-top: 3rem;">
+                <h3>No tickets found</h3>
+                <p>You haven't purchased any training tickets yet.</p>
+                <a asp-action="Index" asp-controller="Events" class="btn btn-primary">
+                    Browse Available Events
+                </a>
+            </div>
+        }
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿@model FarmManager.ViewModels.CompleteTaskViewModel
+@{
+    ViewData["Title"] = "Complete Task";
+}
+
+<h1>Complete Task: @Model.TaskTitle</h1>
+
+<form asp-action="CompleteTask">
+    <input type="hidden" asp-for="TaskId" />
+    <div class="form-group">
+        <label asp-for="TaskDescription" class="control-label"></label>
+        <p>@Model.TaskDescription</p>
+    </div>
+    <div class="form-group">
+        <label asp-for="SubmissionContent" class="control-label"></label>
+        <textarea asp-for="SubmissionContent" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="SubmissionContent" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Submit Task" class="btn btn-primary" />
+    </div>
+</form>
+

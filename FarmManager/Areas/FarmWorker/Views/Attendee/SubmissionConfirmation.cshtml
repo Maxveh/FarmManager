@@ -1,0 +1,21 @@
+﻿@model FarmManager.Models.TaskSubmission
+
+<h2>Task Submission Confirmation</h2>
+
+<div class="alert alert-success" role="alert">
+    Your task submission has been received successfully!
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Task</dt>
+    <dd class="col-sm-9">@Model.Task.Title</dd>
+
+    <dt class="col-sm-3">Submission Time</dt>
+    <dd class="col-sm-9">@Model.SubmissionTime</dd>
+
+  
+</dl>
+
+<p>Thank you for completing the task. Your submission will be reviewed, and results will be available soon.</p>
+
+<a asp-action="MyTasks" class="btn btn-primary">Back to My Tasks</a>

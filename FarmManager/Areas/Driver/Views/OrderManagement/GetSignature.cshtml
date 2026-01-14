@@ -1,0 +1,92 @@
+﻿@model DriverAssign
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-center">Delivery Confirmation</h2>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h5>Order Details</h5>
+                    <p><strong>Order ID:</strong> @Model.OrderId</p>
+                    <p><strong>Order Date:</strong> @Model.Order.OrderDate.ToShortDateString()</p>
+                    <p><strong>Customer Name:</strong> @Model.Order.User.UserName</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Delivery Information</h5>
+                    <p><strong>Delivery Date:</strong> @DateTime.Now.ToShortDateString()</p>
+                    <p><strong>Driver ID:</strong> @Model.InspectorId</p>
+                </div>
+            </div>
+
+            <h5>Order Items</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Order.Items)
+                    {
+                        <tr>
+                            <td>@item.Quantity</td>
+                            <td>@item.PriceAtPurchase.ToString("C")</td>
+                            <td>@((item.Quantity * item.PriceAtPurchase).ToString("C"))</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right"><strong>Total:</strong></td>
+                        <td>@Model.Order.Items.Sum(oi => oi.Quantity * oi.PriceAtPurchase).ToString("C")</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="mt-5">
+                <h5>Recipient Signature</h5>
+                <p>I confirm that I have received the above order in good condition.</p>
+                @* <p><strong>Confirmation PIN:</strong> @ViewBag.ConfirmationPin</p> <!-- Display PIN here --> *@
+                <div id="signature-pad" class="signature-pad">
+                    <canvas></canvas>
+                </div>
+                <div class="mt-2">
+                    <button id="clear-signature" class="btn btn-secondary">Clear</button>
+                    <button id="save-signature" class="btn btn-primary">Confirm and Sign</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="signature-form" asp-action="SaveSignature" method="post">
+    <input type="hidden" name="id" value="@Model.DriverAssignId" />
+    <input type="hidden" name="signatureData" id="signature-data" />
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+    <script>
+        var canvas = document.querySelector("canvas");
+        var signaturePad = new SignaturePad(canvas);
+
+        document.getElementById('clear-signature').addEventListener('click', function () {
+            signaturePad.clear();
+        });
+
+        document.getElementById('save-signature').addEventListener('click', function () {
+            if (signaturePad.isEmpty()) {
+                return alert("Please provide a signature first.");
+            }
+
+            var data = signaturePad.toDataURL();
+            document.getElementById('signature-data').value = data;
+            document.getElementById('signature-form').submit();
+        });
+    </script>
+}
+

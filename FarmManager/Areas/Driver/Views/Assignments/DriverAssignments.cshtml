@@ -1,0 +1,112 @@
+﻿@model IEnumerable<DriverAssign>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Assignments</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://th.bing.com/th/id/R.10b39a065afe6dcabff73006b80696fd?rik=bwwGJXxo7uu67w&pid=ImgRaw&r=0') no-repeat center center fixed;
+            background-size: cover;
+            color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .content-wrapper {
+            background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent dark background */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-top: 50px;
+        }
+
+        .table {
+            background-color: rgba(0, 0, 0, 0.5); /* Darker table background */
+        }
+
+            .table th, .table td {
+                vertical-align: middle;
+                color: #000000; /* Black color for table headers and cells */
+            }
+
+        .btn-action {
+            margin: 0 5px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+            transition: background-color 0.3s;
+        }
+
+            .btn-success:hover {
+                background-color: #218838;
+            }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border: none;
+            transition: background-color 0.3s;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+            }
+
+        .thead-dark th {
+            background-color: #343a40;
+            color: #000000; /* Ensure the text in the header row is black */
+        }
+
+        h2 {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <h2 class="text-center">Pending Assignments</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Order Date</th>
+                            <th>Order Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var application in Model)
+                        {
+                            <tr>
+                                <td>@application.Order.Id</td>
+                                <td>@application.Order.OrderDate.ToShortDateString()</td>
+                                <td>@application.Order.Status</td>
+                                <td>
+                                    <form asp-action="ApproveDriverAssignments" asp-route-id="@application.DriverAssignId" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-success btn-action">Accept</button>
+                                    </form>
+                                    <form asp-action="RejectApplication" asp-route-id="@application.DriverAssignId" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-danger btn-action">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+

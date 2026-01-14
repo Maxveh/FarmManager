@@ -1,0 +1,138 @@
+﻿@* @model EmploymentOffer
+@{
+    ViewData["Title"] = "Sign Contract";
+}
+
+<h2>Sign Contract for  @Model.User.Name </h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Contract Preview</h3>
+        <iframe src="@Url.Action("DownloadContract", new { offerId = Model.Id })" width="100%" height="500px"></iframe>
+    </div>
+    <div class="col-md-6">
+        <h3>Sign Contract</h3>
+        <form asp-action="SignContract" method="post">
+            <input type="hidden" name="offerId" value="@Model.Id" />
+            <div class="form-group">
+                <label for="adminSignature">Your Signature:</label>
+                <input type="text" id="adminSignature" name="adminSignature" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Sign and Send to Employee</button>
+        </form>
+    </div>
+</div>
+ *@
+@model EmploymentOffer
+@{
+    ViewData["Title"] = "Sign Contract";
+}
+
+<style>
+    .contract-preview {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+        .contract-preview h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .contract-preview h3 {
+            font-size: 14px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+    .signature-line {
+        margin-top: 30px;
+        border-top: 1px solid #000;
+        padding-top: 10px;
+    }
+
+    .signature-pad {
+        border: 1px solid #000;
+    }
+</style>
+
+<h2>Sign Contract for @Model.User.Name</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>Contract Preview</h3>
+        <div class="contract-preview">
+            <h2 class="text-center">Employment Contract</h2>
+            <p>This agreement is made on @Model.OfferDate.ToLongDateString() between:</p>
+            <p><strong>FarmManager Ltd.</strong> (hereinafter referred to as 'the Employer')</p>
+            <p>AND</p>
+            <p><strong>@Model.EmployeeName</strong> (hereinafter referred to as 'the Employee')</p>
+
+            <h3>1. POSITION AND DUTIES</h3>
+            <p>The Employee will be employed as a @Model.Position and will perform duties including but not limited to:</p>
+            <ul>
+                <li>Planting, cultivating, and harvesting crops</li>
+                <li>Operating and maintaining farm equipment</li>
+                <li>Caring for livestock</li>
+                <li>Maintaining farm facilities</li>
+                <li>Assisting with general farm operations as needed</li>
+            </ul>
+
+            <h3>2. COMPENSATION</h3>
+            <p>The Employee will be paid a salary of $@Model.Salary per annum, payable in equal monthly installments.</p>
+
+            <h3>3. START DATE</h3>
+            <p>The Employee's employment will commence on @Model.StartDate?.ToLongDateString().</p>
+
+            <h3>4. ADDITIONAL TERMS</h3>
+            <p>@Model.AdditionalTerms</p>
+
+           
+            <div class="signature-line">
+                <p>Employee Signature: ________________________</p>
+                <p>Date: ________________________</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <h3>Complete Contract</h3>
+        <form asp-action="SignContract" method="post">
+            <input type="hidden" name="offerId" value="@Model.Id" />
+            <div class="form-group">
+                <label for="companyName">Company Name:</label>
+                <input type="text" id="companyName" name="companyName" class="form-control" required />
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary" id="submit-signature"> Send to Employee</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
+    <script>
+        var canvas = document.getElementById('signature-pad');
+        var signaturePad = new SignaturePad(canvas);
+
+        document.getElementById('clear-signature').addEventListener('click', function () {
+            signaturePad.clear();
+        });
+
+        document.querySelector('form').addEventListener('submit', function (e) {
+            if (signaturePad.isEmpty()) {
+                e.preventDefault();
+                alert('Please provide a signature.');
+            } else {
+                var signatureData = signaturePad.toDataURL();
+                document.getElementById('signature-data').value = signatureData;
+            }
+        });
+    </script>
+}

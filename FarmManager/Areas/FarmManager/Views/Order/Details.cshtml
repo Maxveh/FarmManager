@@ -1,0 +1,55 @@
+﻿@model Order
+
+<h2>Order Details</h2>
+
+<p>Order ID: @Model.Id</p>
+<p>Order Date: @Model.OrderDate</p>
+<p>Status: @Model.Status</p>
+
+<h3>Items</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.StockItem.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.PriceAtPurchase.ToString("C")</td>
+                <td>@((item.Quantity * item.PriceAtPurchase).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-right"><strong>Total:</strong></td>
+            <td><strong>@Model.TotalAmount.ToString("C")</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<h3>Shipping Address</h3>
+<p>@Model.ShippingAddress</p>
+
+@* @if (User.IsInRole(SD.Role_FarmManager))
+{
+    <h3>Update Order Status</h3>
+    <form asp-action="UpdateOrderStatus" method="post">
+        <input type="hidden" name="orderId" value="@Model.Id" />
+        <select name="status" class="form-control">
+            @foreach (var status in Enum.GetValues(typeof(OrderStatus)))
+            {
+                <option value="@status">@status</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Update Status</button>
+    </form>
+}
+ *@

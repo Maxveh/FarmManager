@@ -1,0 +1,212 @@
+﻿@model IEnumerable<DriverAssign>
+
+@{
+    var orders = ViewBag.Orders as List<Order>;
+    var inspectors = ViewBag.Inspector as List<ApplicationUser>;
+}
+<div class="container mt-5">
+    <h2 class="text-center">Driver Assignment Management</h2>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Order ID</th>
+                    <th scope="col">Order Date</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Driver</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in orders)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.OrderDate.ToShortDateString()</td>
+                        <td>
+                            <span class="badge badge-status">@order.Status</span>
+                        </td>
+                        <td>
+                            <form asp-action="Assign" method="post" class="d-inline">
+                                <input type="hidden" name="orderId" value="@order.Id" />
+                                <select name="inspectorId" class="form-control d-inline-block w-auto mr-2" required>
+                                    <option value="">Select Driver</option>
+                                    @foreach (var inspector in ViewBag.Inspector)
+                                    {
+                                        <option value="@inspector.Id">@inspector.Name</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-action btn-assign">Assign Driver</button>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Index", "OrderManagement")" class="btn btn-action btn-update">Home</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<style>
+    body {
+        background-color: #f0f4f8;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .table {
+        margin-top: 20px;
+        background-color: transparent;
+    }
+
+        .table thead th {
+            background-color: #34495e;
+            color: #ecf0f1;
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #bdc3c7;
+        }
+
+            .table tbody tr:hover {
+                background-color: rgba(236, 240, 241, 0.5);
+            }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+    .badge-status {
+        padding: 8px 12px;
+        font-size: 0.85em;
+        border-radius: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .badge-status:before {
+            content: '● ';
+            font-weight: bold;
+        }
+
+    .badge-status {
+        color: #fff;
+    }
+
+        .badge-status:contains('Pending') {
+            background-color: #f39c12;
+        }
+
+        .badge-status:contains('In Progress') {
+            background-color: #3498db;
+        }
+
+        .badge-status:contains('Completed') {
+            background-color: #2ecc71;
+        }
+
+        .badge-status:contains('Cancelled') {
+            background-color: #e74c3c;
+        }
+
+    .btn-action {
+        padding: 8px 15px;
+        font-size: 0.9em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        margin: 0 5px;
+    }
+
+    .btn-assign {
+        color: #fff;
+        background-color: #3498db;
+        border: 2px solid #2980b9;
+    }
+
+        .btn-assign:hover {
+            background-color: #2980b9;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+
+    .btn-update {
+        color: #fff;
+        background-color: #2ecc71;
+        border: 2px solid #27ae60;
+    }
+
+        .btn-update:hover {
+            background-color: #27ae60;
+            box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+        }
+
+    @@media (max-width: 768px) {
+        .container {
+            padding: 20px;
+        }
+
+        .table thead {
+            display: none;
+        }
+
+        .table tbody tr {
+            display: block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+        }
+
+        .table tbody td {
+            display: block;
+            text-align: right;
+            padding: 12px;
+            position: relative;
+        }
+
+            .table tbody td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 12px;
+                width: 45%;
+                text-align: left;
+                font-weight: 600;
+                color: #34495e;
+            }
+
+        .form-control {
+            display: inline-block;
+            width: auto;
+            vertical-align: middle;
+        }
+    }
+</style>

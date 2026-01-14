@@ -1,0 +1,30 @@
+﻿@model List<DriverAssign>
+
+<h2>Accepted Assignments</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Delivery Address</th>
+            <th>City</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var assignment in Model)
+        {
+            <tr>
+                <td>@assignment.Order.Id</td>
+                <td>@assignment.Order.Status</td>
+                <td>@assignment.Order.OrderDate</td>
+                <td>@assignment.Order.ShippingAddress</td>
+                <td>
+                    <a asp-action="GetSignature" asp-route-id="@assignment.DriverAssignId">Get Signature</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

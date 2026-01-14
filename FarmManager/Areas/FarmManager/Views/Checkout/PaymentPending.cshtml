@@ -1,0 +1,89 @@
+﻿
+
+@model Order
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Pending</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #343a40;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .message-container {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .animation-container {
+            margin-top: 30px;
+        }
+
+        .cash-animation {
+            font-size: 100px;
+            color: #28a745;
+            animation: cashTransaction 2s infinite;
+        }
+
+        @@keyframes cashTransaction {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .fa-cash-register {
+            font-size: 100px;
+            color: #28a745;
+        }
+
+        .fa-check-circle {
+            font-size: 100px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <h2>Payment Pending</h2>
+        <p>Your payment for Order #@Model.Id is pending approval. Please check back later for updates.</p>
+        <a asp-action="CheckOrderStatus" asp-route-orderId="@Model.Id" class="btn btn-primary">Check Order Status</a>
+    </div>
+
+    <div class="animation-container">
+        <i class="fas fa-cash-register cash-animation"></i>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+

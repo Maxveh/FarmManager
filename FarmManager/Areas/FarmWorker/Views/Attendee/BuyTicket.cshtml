@@ -1,0 +1,271 @@
+﻿@model FarmManager.ViewModels.BuyTicketViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 51%, #fdbb2d 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+        }
+
+        .payment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .payment-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .payment-form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .payment-summary {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .control-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1a2a6c;
+        }
+
+        .text-danger {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .purchase-btn {
+            background: linear-gradient(45deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .purchase-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .event-details {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .benefits-list {
+            margin-top: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f3e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 30px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>Secure Payment for @Model.Event.Title</h1>
+            <p>Your gateway to professional poultry farming training</p>
+        </div>
+
+        <div class="payment-grid">
+            <div class="payment-form-container">
+                <div class="event-details">
+                    <h3>Event Details</h3>
+                    <p><strong>Event:</strong> @Model.Event.Title</p>
+                    <p><strong>Date:</strong> @Model.Event.StartDateTime.ToString("D") - @Model.Event.EndDateTime.ToString("D")</p>
+                    <p><strong>Location:</strong> @Model.Event.Location</p>
+                </div>
+
+                <h4>Payment Information</h4>
+                <div class="card-icons">
+                    <div class="card-icon">Visa</div>
+                    <div class="card-icon">MC</div>
+                    <div class="card-icon">Amex</div>
+                </div>
+
+                <form asp-action="BuyTicket">
+                    <input type="hidden" asp-for="Event.Id" />
+                    
+                    <div class="form-group">
+                        <label asp-for="CardNumber" class="control-label">Card Number</label>
+                        <input asp-for="CardNumber" class="form-control" placeholder="**** **** **** ****" />
+                        <span asp-validation-for="CardNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label asp-for="ExpiryDate" class="control-label">Expiry Date</label>
+                            <input asp-for="ExpiryDate" class="form-control" placeholder="MM/YY" />
+                            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label asp-for="CVV" class="control-label">CVV</label>
+                            <input asp-for="CVV" class="form-control" placeholder="***" />
+                            <span asp-validation-for="CVV" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        <div>
+                            <strong>Secure Payment</strong>
+                            <p>Your payment information is encrypted and secure</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <button type="submit" class="purchase-btn">
+                            Secure Payment - R @Model.TicketPrice.ToString("N2")
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="payment-summary">
+                <h3>Training Benefits</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💼</div>
+                        <div>
+                            <strong>Employment Opportunity</strong>
+                            <p>Direct pathway to employment upon successful completion</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📚</div>
+                        <div>
+                            <strong>Expert Training</strong>
+                            <p>Learn from industry professionals with years of experience</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🏆</div>
+                        <div>
+                            <strong>Certification</strong>
+                            <p>Receive an industry-recognized certificate</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🤝</div>
+                        <div>
+                            <strong>Networking</strong>
+                            <p>Connect with industry leaders and potential employers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e1e1e1;">
+                    <h4>Price Breakdown</h4>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Training Fee</span>
+                        <span>R @Model.TicketPrice.ToString("N2")</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; margin-top: 1rem;">
+                        <span>Total</span>
+                        <span>R @Model.TicketPrice.ToString("N2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
+</body>
+</html>

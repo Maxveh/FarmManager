@@ -1,0 +1,25 @@
+﻿@model Ticket
+@{
+    ViewData["Title"] = "Verify Ticket";
+}
+
+<h1>Verify Ticket</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Ticket Information</h5>
+        <p><strong>Event:</strong> @Model.Event.Title</p>
+        <p><strong>Date:</strong> @Model.Event.StartDateTime.ToString("g")</p>
+        <p><strong>Attendee:</strong> @Model.User.UserName</p>
+        <p><strong>Status:</strong> @(Model.IsScanned ? "Scanned" : "Not Scanned")</p>
+    </div>
+</div>
+
+@if (!Model.IsScanned)
+{
+    <form asp-action="MarkTicketAsScanned" method="post">
+        <input type="hidden" name="ticketId" value="@Model.Id" />
+        <button type="submit" class="btn btn-primary mt-3">Mark as Scanned</button>
+    </form>
+}
+

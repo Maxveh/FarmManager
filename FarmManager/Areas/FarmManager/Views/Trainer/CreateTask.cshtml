@@ -1,0 +1,139 @@
+﻿
+@model FarmManager.ViewModels.CreateTaskViewModel
+
+<h2>Create Task for @Model.EventTitle</h2>
+
+<form asp-action="CreateTask" method="post">
+    <input type="hidden" asp-for="EventId" />
+
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StartTime"></label>
+        <input asp-for="StartTime" class="form-control" type="datetime-local" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EndTime"></label>
+        <input asp-for="EndTime" class="form-control" type="datetime-local" />
+        <span asp-validation-for="EndTime" class="text-danger"></span>
+    </div>
+
+    <div id="questions-container">
+        <!-- Questions will be added here dynamically -->
+    </div>
+
+    <button type="button" id="add-question" class="btn btn-secondary mt-3">Add Question</button>
+
+    <button type="submit" class="btn btn-primary mt-3">Create Task</button>
+</form>
+
+@section Scripts {
+    <script>
+        let questionCount = 0;
+
+        function addQuestion() {
+            const questionHtml = `
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Question ${questionCount + 1}</h5>
+                                <div class="form-group">
+                                    <label>Question Text</label>
+                                    <input name="Questions[${questionCount}].QuestionText" class="form-control" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Question Type</label>
+                                    <select name="Questions[${questionCount}].Type" class="form-control" onchange="toggleOptions(this)">
+                                        <option value="0">Multiple Choice</option>
+                                        <option value="1">True/False</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Marks</label>
+                                    <input type="number" name="Questions[${questionCount}].Marks" class="form-control" required min="1" max="10" />
+                                </div>
+                                <div class="options-container">
+                                    <div class="form-group">
+                                        <label>Option 1</label>
+                                        <input name="Questions[${questionCount}].Options[0].OptionText" class="form-control" required />
+                                        <input type="checkbox" name="Questions[${questionCount}].Options[0].IsCorrect" /> Correct
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Option 2</label>
+                                        <input name="Questions[${questionCount}].Options[1].OptionText" class="form-control" required />
+                                        <input type="checkbox" name="Questions[${questionCount}].Options[1].IsCorrect" /> Correct
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="addOption(this)">Add Option</button>
+                            </div>
+                        </div>
+                    `;
+
+            document.getElementById('questions-container').insertAdjacentHTML('beforeend', questionHtml);
+            questionCount++;
+        }
+
+        function toggleOptions(select) {
+            const optionsContainer = select.closest('.card-body').querySelector('.options-container');
+            if (select.value === "1") {
+                optionsContainer.innerHTML = `
+                            <div class="form-group">
+                                <label>True</label>
+                                <input type="radio" name="Questions[${questionCount - 1}].TrueFalseAnswer" value="true" required />
+                            </div>
+                            <div class="form-group">
+                                <label>False</label>
+                                <input type="radio" name="Questions[${questionCount - 1}].TrueFalseAnswer" value="false" required />
+                            </div>
+                        `;
+            } else {
+                optionsContainer.innerHTML = `
+                            <div class="form-group">
+                                <label>Option 1</label>
+                                <input name="Questions[${questionCount - 1}].Options[0].OptionText" class="form-control" required />
+                                <input type="checkbox" name="Questions[${questionCount - 1}].Options[0].IsCorrect" /> Correct
+                            </div>
+                            <div class="form-group">
+                                <label>Option 2</label>
+                                <input name="Questions[${questionCount - 1}].Options[1].OptionText" class="form-control" required />
+                                <input type="checkbox" name="Questions[${questionCount - 1}].Options[1].IsCorrect" /> Correct
+                            </div>
+                        `;
+            }
+        }
+
+        function addOption(button) {
+            const optionsContainer = button.previousElementSibling;
+            const optionCount = optionsContainer.children.length;
+            const questionIndex = questionCount - 1;
+
+            const optionHtml = `
+                        <div class="form-group">
+                            <label>Option ${optionCount + 1}</label>
+                            <input name="Questions[${questionIndex}].Options[${optionCount}].OptionText" class="form-control" required />
+                            <input type="checkbox" name="Questions[${questionIndex}].Options[${optionCount}].IsCorrect" /> Correct
+                        </div>
+                    `;
+
+            optionsContainer.insertAdjacentHTML('beforeend', optionHtml);
+        }
+
+        document.getElementById('add-question').addEventListener('click', addQuestion);
+
+        // Add initial questions
+        for (let i = 0; i < 5; i++) {
+            addQuestion();
+        }
+    </script>
+}

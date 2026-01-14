@@ -1,0 +1,107 @@
+﻿@model List<StockItem>
+
+<h2>Store</h2>
+
+<style>
+    .card {
+        height: 100%;
+        border: none;
+        border-radius: 0;
+    }
+
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow-sm bg-light">
+                <div class="card-body">
+                    <h4 class="card-title text-primary">Your Cart</h4>
+                    <div id="mini-cart">
+                        <p>Items: <span id="cart-item-count" class="badge bg-primary">0</span></p>
+                        <div id="cart-items"></div>
+                        <p>Total: R<span id="cart-total">0.00</span></p>
+                        <a href="@Url.Action("Cart", "Store", new { area = "FarmManager" })" class="btn btn-success" id="proceed-to-cart">Proceed to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <h2 class="text-primary">Available Items</h2>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search for items..." aria-label="Search" aria-describedby="button-addon2">
+                        <button class="btn btn-primary" type="button" id="button-addon2">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="stockItems">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <img src="@(item.ImageUrl != null ? $"data:image/png;base64,{Convert.ToBase64String(item.ImageUrl)}" : "https://via.placeholder.com/150x200")" class="card-img-top" alt="@item.Name">
+                            <div class="card-body">
+                                <h5 class="card-title">@item.Name</h5>
+                                <p class="card-text">@item.Description</p>
+                                <p class="card-text">Price: @item.Price.ToString("C")</p>
+                                <p class="card-text">In Stock: @item.QuantityInStock</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <input type="number" id="quantity-@item.Id" value="1" min="1" max="@item.QuantityInStock" class="form-control w-25" />
+                                    <button class="btn btn-primary add-to-cart" data-id="@item.Id">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            function updateMiniCart() {
+                $.get('@Url.Action("GetCartItems", "Store", new { area = "FarmManager" })')
+                    .done(function (result) {
+                        $('#cart-item-count').text(result.cartItemCount);
+                        $('#cart-total').text(result.totalPrice.toFixed(2));
+                        var cartItemsHtml = '';
+                        $.each(result.cartItems, function (index, item) {
+                            cartItemsHtml += '<div>' + item.name + ' x ' + item.quantity + ' - $' + item.totalPrice.toFixed(2) + '</div>';
+                        });
+                        $('#cart-items').html(cartItemsHtml);
+                        if (result.cartItemCount > 0) {
+                            $('#proceed-to-cart').show();
+                        } else {
+                            $('#proceed-to-cart').hide();
+                        }
+                    });
+            }
+
+            $('.add-to-cart').click(function () {
+                var stockId = $(this).data('id');
+                var quantity = $('#quantity-' + stockId).val();
+                $.post('@Url.Action("AddToCart", "Store", new { area = "FarmManager" })', { stockItemId: stockId, quantity: quantity })
+                    .done(function (result) {
+                        if (result.success) {
+                            alert(result.message);
+                            updateMiniCart();
+                        } else {
+                            alert('Failed to add item to cart');
+                        }
+                    });
+            });
+
+            updateMiniCart();
+        });
+    </script>
+}

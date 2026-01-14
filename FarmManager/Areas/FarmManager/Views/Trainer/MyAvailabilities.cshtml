@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .availability-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+            .availability-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: #e1f7e1;
+            color: #27ae60;
+        }
+
+        .status-booked {
+            background: #ffeaa7;
+            color: #d35400;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-create {
+            background: #27ae60;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 600;
+        }
+
+            .btn-create:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+            }
+
+        .info-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    @model IEnumerable<TrainerAvailability>
+    @{
+        ViewData["Title"] = "My Training Schedule";
+
+        // Calculate some statistics
+        var totalSlots = Model.Count();
+        var bookedSlots = Model.Count(x => x.IsBooked);
+        var availableSlots = totalSlots - bookedSlots;
+        var bookingRate = totalSlots > 0 ? (bookedSlots * 100 / totalSlots) : 0;
+    }
+
+    <div class="dashboard-container">
+        <div class="page-header">
+            <h1><i class="fas fa-calendar-check"></i> Training Schedule Dashboard</h1>
+            <p>Manage your availability and track your training sessions</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-calendar-alt fa-2x" style="color: #3498db;"></i>
+                <div class="stat-value">@totalSlots</div>
+                <div class="stat-label">Total Time Slots</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-check fa-2x" style="color: #27ae60;"></i>
+                <div class="stat-value">@bookedSlots</div>
+                <div class="stat-label">Booked Sessions</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock fa-2x" style="color: #e67e22;"></i>
+                <div class="stat-value">@availableSlots</div>
+                <div class="stat-label">Available Slots</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line fa-2x" style="color: #9b59b6;"></i>
+                <div class="stat-value">@bookingRate%</div>
+                <div class="stat-label">Booking Rate</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3><i class="fas fa-chart-bar"></i> Training Performance Overview</h3>
+            <div style="height: 300px;">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3><i class="fas fa-star"></i> Training Achievements</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                <div>
+                    <h4>Course Completion Rate</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%"></div>
+                    </div>
+                    <small>92% of trainees completed their courses</small>
+                </div>
+                <div>
+                    <h4>Trainee Satisfaction</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88%"></div>
+                    </div>
+                    <small>4.4/5 average rating from trainees</small>
+                </div>
+                <div>
+                    <h4>Certification Success</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%"></div>
+                    </div>
+                    <small>95% certification success rate</small>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="color: white;">Scheduled Availabilities</h2>
+            <a asp-action="CreateAvailability" class="btn-create">
+                <i class="fas fa-plus"></i> Add New Availability
+            </a>
+        </div>
+
+        <div class="availability-grid">
+            @foreach (var item in Model)
+            {
+                <div class="availability-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="margin: 0;"><i class="fas fa-calendar"></i> Training Session</h3>
+                        <span class="status-badge @(item.IsBooked ? "status-booked" : "status-available")">
+                            @(item.IsBooked ? "Booked" : "Available")
+                        </span>
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-clock"></i> Start:
+                        <strong>@item.StartDateTime.ToString("MMM dd, yyyy HH:mm")</strong>
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-clock"></i> End:
+                        <strong>@item.EndDateTime.ToString("MMM dd, yyyy HH:mm")</strong>
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-hourglass-half"></i> Duration:
+                        <strong>@((item.EndDateTime - item.StartDateTime).TotalHours) hours</strong>
+                    </div>
+                    @if (item.IsBooked)
+                    {
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee;">
+                            <h4><i class="fas fa-info-circle"></i> Session Details</h4>
+                            <div>Event: @item.BookedEvent?.Title</div>
+                            <div>Location: @item.BookedEvent?.Location</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // Sample data for the performance chart
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Training Sessions Completed',
+                        data: [12, 19, 15, 17, 14, 18],
+                        backgroundColor: '#3498db'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        </script>
+    }
+</body>
+</html>

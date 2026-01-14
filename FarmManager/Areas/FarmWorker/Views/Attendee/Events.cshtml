@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #dde4d6 0%, #c7d3c1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('/api/placeholder/1200/300');
+            background-size: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .highlight-box {
+            background: #f8f9f8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+
+            .event-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .event-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-body {
+            padding: 1.5rem;
+        }
+
+        .price-tag {
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+
+        .benefits-section {
+            background: #f8f9f8;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: #d9e2d9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .slideshow {
+            margin-top: 3rem;
+            background: #f8f9f8;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .buy-ticket-btn {
+            background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+            .buy-ticket-btn:hover {
+                transform: scale(1.05);
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Poultry Farming Training Events</h1>
+            <p class="lead">Start Your Journey to Success in Professional Poultry Farming</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Why Choose Our Training Program?</h3>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">85%</div>
+                    <div>Employment Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div>Graduates</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div>Partner Farms</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (var eve in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="event-card">
+                        @* <div class="event-image" style="background-image: url('/api/placeholder/400/200')"></div> *@
+                        <div class="event-body">
+                            <h5 class="card-title">@eve.Title</h5>
+                            <p class="card-text">@eve.Description</p>
+                            <div class="event-details">
+                                <p><i class="far fa-calendar"></i> @eve.StartDateTime.ToString("d") - @eve.EndDateTime.ToString("d")</p>
+                                <p><i class="fas fa-map-marker-alt"></i> @eve.Location</p>
+                                <div class="price-tag">R @eve.TicketPrice.ToString("N2")</div>
+                            </div>
+                            <a href="@Url.Action("BuyTicket", new { eventId = eve.Id })" class="buy-ticket-btn">
+                                Register Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="benefits-section">
+            <h3>What You'll Learn</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🐣</div>
+                        <div>Hatchery Management</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🏥</div>
+                        <div>Poultry Health & Disease Prevention</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📊</div>
+                        <div>Business Planning & Marketing</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🥚</div>
+                        <div>Egg Production Optimization</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🌿</div>
+                        <div>Sustainable Farming Practices</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💼</div>
+                        <div>Employment Opportunities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slideshow">
+            <h3>Success Stories</h3>
+            <div id="successStories" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="/api/placeholder/800/400" class="d-block w-100" alt="Success Story 1">
+                        <div class="carousel-caption">
+                            <h5>Sarah's Journey</h5>
+                            <p>From trainee to owner of a successful poultry farm</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/api/placeholder/800/400" class="d-block w-100" alt="Success Story 2">
+                        <div class="carousel-caption">
+                            <h5>Community Impact</h5>
+                            <p>How our graduates are transforming local agriculture</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#successStories" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#successStories" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

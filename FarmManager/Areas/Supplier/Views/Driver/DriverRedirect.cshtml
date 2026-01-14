@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Application Submitted";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid d-flex align-items-center justify-content-center" style="min-height: 80vh; background-color: #F8F9FA;">
+    <div class="text-center" style="background-color: #FFF; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <h2 style="font-family: 'Georgia', serif; color: #2E8B57;">Assignment Submitted</h2>
+        <p class="mt-3" style="font-size: 1.2rem; color: #333;">The Driver has been assigned successfully.</p>
+        <div class="mt-4">
+            <a href="/" class="btn btn-primary" style="background-color: #2E8B57; border-color: #2E8B57;">Return to Home</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 1rem;
+        }
+
+        .text-center {
+            padding: 1.5rem;
+        }
+    }
+</style>

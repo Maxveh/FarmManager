@@ -1,0 +1,118 @@
+﻿@* @model FarmManager.Models.Order
+
+<h2>Order Confirmation</h2>
+
+<div class="alert alert-success">
+    <strong>Thank you for your order!</strong> Your order has been placed successfully.
+</div>
+
+<h4>Order Details</h4>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.StockItem.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.PriceAtPurchase.ToString("C")</td>
+                <td>@(item.Quantity * item.PriceAtPurchase).ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-right"><strong>Total:</strong></td>
+            <td><strong>@Model.TotalAmount.ToString("C")</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<h4>Shipping Information</h4>
+<p><strong>Shipping Address:</strong> @Model.ShippingAddress</p>
+<p><strong>Tracking Number:</strong> @Model.TrackingNumber</p>
+
+<h4>Order Summary</h4>
+<p><strong>Order ID:</strong> @Model.Id</p>
+<p><strong>Order Date:</strong> @Model.OrderDate.ToString("f")</p>
+<p><strong>Order Status:</strong> @Model.Status.ToString()</p>
+
+<a href="/" class="btn btn-primary">Back to Home</a>
+ *@
+
+
+@model FarmManager.Models.Order
+<h2>Order Confirmation</h2>
+<div class="alert alert-success">
+    <strong>Thank you for your order!</strong> Your order has been placed successfully. Please complete the payment to finalize your order.
+</div>
+<h4>Order Details</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.StockItem.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.PriceAtPurchase.ToString("C")</td>
+                <td>@(item.Quantity * item.PriceAtPurchase).ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-right"><strong>Total:</strong></td>
+            <td><strong>@Model.TotalAmount.ToString("C")</strong></td>
+        </tr>
+    </tfoot>
+</table>
+<h4>Shipping Information</h4>
+<p><strong>Shipping Address:</strong> @Model.ShippingAddress</p>
+<p><strong>Tracking Number:</strong> @Model.TrackingNumber</p>
+<h4>Order Summary</h4>
+<p><strong>Order ID:</strong> @Model.Id</p>
+<p><strong>Order Date:</strong> @Model.OrderDate.ToString("f")</p>
+<p><strong>Order Status:</strong> @Model.Status.ToString()</p>
+
+<h4>Payment Information</h4>
+<form asp-action="InitiatePayment" asp-controller="Checkout" method="post">
+    <input type="hidden" name="orderId" value="@Model.Id" />
+    <div class="form-group">
+        <label for="paymentMethod">Payment Method:</label>
+        <select name="paymentMethod" id="paymentMethod" class="form-control">
+            <option value="CreditCard">Credit Card</option>
+            <option value="DebitCard">Debit Card</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="cardNumber">Card Number:</label>
+        <input type="text" name="cardNumber" id="cardNumber" class="form-control" required />
+    </div>
+    <div class="form-group">
+        <label for="expiryDate">Expiry Date:</label>
+        <input type="text" name="expiryDate" id="expiryDate" class="form-control" placeholder="MM/YY" required />
+    </div>
+    <div class="form-group">
+        <label for="cvv">CVV:</label>
+        <input type="text" name="cvv" id="cvv" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Process Payment</button>
+</form>
+
+<a href="/" class="btn btn-secondary mt-3">Back to Home</a>

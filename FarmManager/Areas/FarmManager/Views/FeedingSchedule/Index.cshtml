@@ -1,0 +1,35 @@
+﻿@model IEnumerable<FarmManager.Models.FeedingSchedule>
+
+<h2>Feeding Schedules</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Chicken Group</th>
+            <th>Feed</th>
+            <th>@Html.DisplayNameFor(model => model.Frequency)</th>
+            <th>@Html.DisplayNameFor(model => model.QuantityPerFeeding)</th>
+            <th>@Html.DisplayNameFor(model => model.Unit)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.ChickenGroup.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Feed.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Frequency)</td>
+                <td>@Html.DisplayFor(modelItem => item.QuantityPerFeeding)</td>
+                <td>@Html.DisplayFor(modelItem => item.Unit)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

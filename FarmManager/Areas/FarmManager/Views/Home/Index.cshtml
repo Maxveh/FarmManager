@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPoul - Professional Poultry Farming</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Integrated Slideshow */
+        .hero {
+            height: 100vh;
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+            .slide.active {
+                opacity: 1;
+            }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            z-index: 3;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+            .cta-button:hover {
+                background-color: #27ae60;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+        /* Services Section */
+        .services {
+            padding: 80px 20px;
+            background-color: #ffffff;
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #e1e8e3;
+        }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .service-card i {
+                font-size: 2.5rem;
+                color: #2ecc71;
+                margin-bottom: 20px;
+            }
+
+        /* Training Events Section */
+        .events {
+            padding: 80px 20px;
+            background-color: #ecf0f1;
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .events-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+                color: #2c3e50;
+                position: relative;
+                display: inline-block;
+            }
+
+                .section-title h2:after {
+                    content: '';
+                    position: absolute;
+                    bottom: -10px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 60px;
+                    height: 3px;
+                    background-color: #2ecc71;
+                }
+
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Integrated Slideshow -->
+    <section class="hero">
+        <!-- Slideshow -->
+        <div class="slide active" style="background-image: url('https://www.shutterstock.com/shutterstock/photos/2507981393/display_1500/stock-photo-drone-photography-of-an-old-indoor-chicken-factory-during-summer-cloudy-day-2507981393.jpg')"></div>
+        <div class="slide" style="background-image: url('https://t4.ftcdn.net/jpg/09/14/17/79/240_F_914177917_yxqBSujiusqIIwdikOO2xM0fBHL6s9uY.jpg')"></div>
+        <div class="slide" style="background-image: url('https://st4.depositphotos.com/6815698/38404/i/450/depositphotos_384040044-stock-photo-modern-packing-handling-transportation-incubators.jpg')"></div>
+        <div class="slide" style="background-image: url('https://media.gettyimages.com/id/891758864/photo/baby-chicks-at-farm.jpg?s=612x612&w=0&k=20&c=BMorEbEO0JcssoYsNZOkpv173idH33_uJqe4vneeL90=')"></div>
+        <div class="slide" style="background-image: url('https://media.istockphoto.com/id/1136360643/photo/little-yellow-chicken-chicks-in-feeding-water.jpg?s=612x612&w=0&k=20&c=KuUy1W4FQ1DDKhWY8nI1QO8rJgWu2yd7bK8yISepEho=')"></div>
+        <div class="slide" style="background-image: url('https://t3.ftcdn.net/jpg/09/74/76/34/240_F_974763405_H7R8QjxDISwCXY9aqlkr29GgwfhWZgCd.jpg')"></div>
+
+        <!-- Hero Content Overlay -->
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Welcome to AgriPoul</h1>
+                <p>Your premier destination for professional poultry farming and agricultural excellence. We combine traditional farming wisdom with modern innovation to deliver the highest quality products and services.</p>
+                <a href="#" class="cta-button">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="section-title">
+            <h2>Our Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-egg"></i>
+                <h3>Poultry Products</h3>
+                <p>Premium quality eggs and poultry products from our well-maintained farms, ensuring the highest standards of freshness and nutrition.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-user-md"></i>
+                <h3>Veterinary Services</h3>
+                <p>Regular health check-ups and expert veterinary care for our livestock, maintaining optimal health and productivity.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Training Programs</h3>
+                <p>Comprehensive training courses for aspiring farmers and agricultural professionals, led by industry experts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Events Section -->
+    <section class="events">
+        <div class="events-container">
+            <div class="section-title">
+                <h2>Upcoming Training Events</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Poultry Management Basics</h3>
+                    <p>Learn fundamental techniques for successful poultry farm management.</p>
+                    <a href="#" class="cta-button">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <h3>Advanced Farming Techniques</h3>
+                    <p>Master modern farming methods and technology integration.</p>
+                    <a href="#" class="cta-button">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <h3>Animal Health Workshop</h3>
+                    <p>Essential knowledge about livestock health and disease prevention.</p>
+                    <a href="#" class="cta-button">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AgriPoul. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Change slide every 5 seconds
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>

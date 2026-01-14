@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2942 0%, #2c4c7c 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+        }
+
+        .admin-header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(45deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .document-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .document-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            color: #2c4c7c;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+
+         .document-link:hover {
+            transform: translateX(5px);
+            background: #e8f4ff;
+        }
+
+        .download-icon {
+            margin-right: 10px;
+            color: #2c4c7c;
+        }
+
+        .loading-spinner {
+            display: none;
+            margin-left: 10px;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-approve {
+            background: linear-gradient(45deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-decline {
+            background: linear-gradient(45deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .status-badge {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .badge-pending {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="admin-header">
+            <h1>Application Management Dashboard</h1>
+            <p>Review and process pending applications for poultry farming training</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Pending Applications</h3>
+                <h2>@ViewBag.PendingCount</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Processed Applications</h3>
+                <h2>@ViewBag.ProcessedToday</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <h2>@ViewBag.TotalApplications</h2>
+            </div>
+        </div>
+
+        @foreach (var application in Model)
+        {
+            <div class="application-card">
+                <div class="card-header">
+                    <h3>@application.Name @application.LastName</h3>
+                    <p>Application ID: @application.Id</p>
+                    <span class="status-badge badge-pending">PENDING REVIEW</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Personal Information</strong>
+                            <p>Date of Birth: @application.DateOfBirth.ToString("MMMM dd, yyyy")</p>
+                            <p>Email: @application.IdentityUser.Email</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Contact Details</strong>
+                            <p>Address: @application.Address</p>
+                            <p>City: @application.City, @application.State</p>
+                            <p>Postal Code: @application.PostalCode</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Additional Information</strong>
+                            <p>Special Accommodation: @(application.HasDisability ? "Yes" : "No")</p>
+                            <p>Application Date: @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+                        </div>
+                    </div>
+
+                  
+                    <div class="document-section">
+                        <h4>Submitted Documents</h4>
+                        @if (!string.IsNullOrEmpty(application.CVFilePath))
+                        {
+                            <a href="javascript:void(0)"
+                               class="document-link"
+                               onclick="downloadFile('@Url.Action("DownloadDocument", "FarmManager", new { fileName = application.CVFilePath, folderName = "CVs" })', this)">
+                                <i class="fas fa-file-download download-icon"></i>
+                                <span>Download CV</span>
+                                <i class="fas fa-spinner loading-spinner"></i>
+                            </a>
+                        }
+                        @if (!string.IsNullOrEmpty(application.DocumentFilePath))
+                        {
+                            <a href="javascript:void(0)"
+                               class="document-link"
+                               onclick="downloadFile('@Url.Action("DownloadDocument", "FarmManager", new { fileName = application.DocumentFilePath, folderName = "Documents" })', this)">
+                                <i class="fas fa-file-download download-icon"></i>
+                                <span>Download Additional Documents</span>
+                                <i class="fas fa-spinner loading-spinner"></i>
+                            </a>
+                        }
+                    </div>
+
+
+
+
+
+                    <div class="action-buttons">
+                        <form asp-action="ApproveApplication" method="post">
+                            <input type="hidden" name="applicationId" value="@application.Id" />
+                            <button type="submit" class="btn btn-approve">
+                                <i class="fas fa-check me-2"></i>Approve Application
+                            </button>
+                        </form>
+                        <form asp-action="DeclineApplication" method="post">
+                            <input type="hidden" name="applicationId" value="@application.Id" />
+                            <button type="submit" class="btn btn-decline">
+                                <i class="fas fa-times me-2"></i>Decline Application
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="info-section">
+            <h3>Farm Manager Guidelines</h3>
+            <p>When reviewing applications, consider the following criteria:</p>
+            <ul>
+                <li>Verify all submitted documents are complete and legitimate</li>
+                <li>Check if the applicant meets the minimum age requirement</li>
+                <li>Review any special accommodation needs</li>
+                <li>Assess the applicant's location relative to training centers</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <script>
+        function downloadFile(url, linkElement) {
+            const spinner = linkElement.querySelector('.loading-spinner');
+            spinner.style.display = 'inline-block';
+
+            // Add CSRF token to request
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            fetch(url, {
+                headers: {
+                    'RequestVerificationToken': token
+                },
+                credentials: 'include'
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    // Get filename from Content-Disposition header
+                    const disposition = response.headers.get('Content-Disposition');
+                    const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                    const matches = filenameRegex.exec(disposition);
+                    const filename = matches && matches[1] ? matches[1].replace(/['"]/g, '') : 'download';
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                })
+                .catch(error => {
+                    console.error('Download failed:', error);
+                    alert('Failed to download the file. Please try again.');
+                })
+                .finally(() => {
+                    spinner.style.display = 'none';
+                });
+        }
+    </script>
+
+
+</body>
+</html>

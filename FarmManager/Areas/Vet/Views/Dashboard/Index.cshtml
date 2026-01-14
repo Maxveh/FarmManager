@@ -1,0 +1,58 @@
+﻿@model DashboardViewModel
+
+<h2>Veterinary Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Upcoming Appointments</h5>
+                <p class="card-text">@Model.UpcomingAppointmentsCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Completed Visits</h5>
+                <p class="card-text">@Model.CompletedVisitsCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Revenue</h5>
+                <p class="card-text">$@Model.TotalRevenue</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Recent Bookings</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Farm Manager</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var booking in Model.RecentBookings)
+        {
+            <tr>
+                <td>@booking.VetBookingSlot.StartTime.ToString("g")</td>
+                <td>@booking.FarmManager.UserName</td>
+                <td>@booking.Status</td>
+                <td>
+                    @if (booking.Status == BookingStatus.Confirmed)
+                    {
+                        <a asp-action="RecordVisit" asp-route-id="@booking.Id" class="btn btn-sm btn-primary">Record Visit</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

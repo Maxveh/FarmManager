@@ -1,0 +1,26 @@
+﻿@model DriverAssignConfirmationViewModel
+
+<div class="container mt-5">
+    <h2 class="text-center">Confirm Driver Assignment</h2>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Order Details</h5>
+            <p><strong>Order ID:</strong> @Model.OrderDetails.Id</p>
+            <p><strong>Order Date:</strong> @Model.OrderDetails.OrderDate.ToShortDateString()</p>
+            <p><strong>Status:</strong> @Model.OrderDetails.Status</p>
+            <p><strong>Customer:</strong> @Model.OrderDetails.User.UserName</p>
+            <p><strong>Delivery Address:</strong> @Model.OrderDetails.ShippingAddress</p>
+
+            <h5 class="card-title mt-4">Driver Details</h5>
+            <p><strong>Driver Name:</strong> @Model.InspectorDetails.UserName</p>
+
+            <form asp-action="ConfirmAssignment" method="post">
+                <input type="hidden" asp-for="OrderId" />
+                <input type="hidden" asp-for="InspectorId" />
+                <button type="submit" class="btn btn-primary">Confirm Assignment</button>
+                <a asp-action="Assign" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+

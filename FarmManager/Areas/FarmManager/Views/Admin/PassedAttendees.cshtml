@@ -1,0 +1,27 @@
+﻿@model List<FarmManager.ViewModels.PassedAttendeeViewModel>
+
+<h2>Passed Attendees</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>User Name</th>
+            <th>Event Title</th>
+            <th>Score</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var attendee in Model)
+        {
+            <tr>
+                <td>@attendee.UserName</td>
+                <td>@attendee.EventTitle</td>
+                <td>@attendee.Score</td>
+                <td>
+                    <a asp-action="SendEmploymentOffer" asp-route-userId="@attendee.UserId" class="btn btn-primary">Send Employment Offer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

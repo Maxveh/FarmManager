@@ -1,0 +1,267 @@
+﻿@model FarmManager.ViewModels.PassedEmployeesViewModel
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .certification-container {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2d3748;
+        }
+
+        .celebration-header {
+            background: url('/api/placeholder/1200/300') center/cover;
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .celebration-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .celebration-header * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .celebration-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .celebration-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .events-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        .graduates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .graduate-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .graduate-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .graduate-avatar {
+            width: 50px;
+            height: 50px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #64748b;
+        }
+
+        .graduate-info {
+            flex: 1;
+        }
+
+        .graduate-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .graduate-email {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .certificate-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1.5rem;
+            transition: opacity 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .certificate-button:hover {
+            opacity: 0.9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            animation: confetti 5s ease-in-out infinite;
+        }
+
+        @@keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="certification-container">
+        <div class="celebration-header">
+            <div class="achievement-icon">🎓</div>
+            <h1 class="celebration-title">Congratulations to Our Graduates!</h1>
+            <p class="celebration-subtitle">Celebrating Excellence in Poultry Farm Management</p>
+        </div>
+
+        <div class="events-grid">
+            @foreach (var eventViewModel in Model.Events)
+            {
+                <div class="event-card">
+                    <div class="event-header">
+                        <h2 class="event-title">
+                            <span>🏆</span>
+                            @eventViewModel.Title
+                        </h2>
+                        <div class="event-stats">
+                            <div class="stat-item">
+                                <span>Total Graduates: @eventViewModel.PassedEmployees.Count()</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Achievement Rate: @(((decimal)eventViewModel.PassedEmployees.Count() / 50) * 100)%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (eventViewModel.PassedEmployees.Any())
+                    {
+                        <div class="graduates-grid">
+                            @foreach (var employee in eventViewModel.PassedEmployees)
+                            {
+                                <div class="graduate-card">
+                                    <div class="graduate-avatar">
+                                        @employee.Email[0]
+                                    </div>
+                                    <div class="graduate-info">
+                                        <div class="graduate-name">@employee.Email @employee.LastName</div>
+                                        <div class="graduate-email">@employee.Email</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <a href="@Url.Action("GenerateCertificates", "Trainer", new { eventId = eventViewModel.Id })" 
+                           class="certificate-button">
+                            Generate Certificates 🎉
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <div class="achievement-icon">📋</div>
+                            <h3>No Graduates Yet</h3>
+                            <p>There are no certified graduates for this event at the moment.</p>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <script>
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Create confetti every 10 seconds
+        setInterval(createConfetti, 10000);
+        createConfetti();
+    </script>
+</body>
+</html>

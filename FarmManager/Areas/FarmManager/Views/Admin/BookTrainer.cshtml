@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #27ae60;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .booking-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .trainer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .trainer-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s;
+        }
+
+            .trainer-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .expertise-tag {
+            background: #e1f0ff;
+            color: #3498db;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .booking-form {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-control {
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .btn-book:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+            }
+
+        .testimonials {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    @model FarmManager.ViewModels.BookTrainerViewModel
+    @{
+        ViewData["Title"] = "Book Trainer";
+    }
+
+    <div class="dashboard-container">
+        <div class="page-header">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Book a Training Expert</h1>
+            <p>Connect with qualified trainers for your farm workforce development</p>
+        </div>
+
+        <div class="success-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🏫</div>
+                <div class="stat-value">50+</div>
+                <div class="stat-label">Qualified Trainers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value">95%</div>
+                <div class="stat-label">Training Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <div class="stat-value">1,000+</div>
+                <div class="stat-label">Workers Trained</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">4.8/5</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <div class="booking-section">
+            <h2><i class="fas fa-calendar-check"></i> Available Training Sessions</h2>
+
+            <div class="trainer-grid">
+                @foreach (var availability in Model.TrainerAvailabilities)
+                {
+                    <div class="trainer-card">
+                        <h3>
+                            <i class="fas fa-user-tie"></i>
+                            @availability.Trainer.UserName
+                        </h3>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Poultry Management</span>
+                            <span class="expertise-tag">Health & Safety</span>
+                            <span class="expertise-tag">Feed Management</span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-calendar-alt"></i>
+                            <strong>@availability.StartDateTime.ToString("MMM dd, yyyy")</strong>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-clock"></i>
+                            <strong>@availability.StartDateTime.ToString("HH:mm") - @availability.EndDateTime.ToString("HH:mm")</strong>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-hourglass-half"></i>
+                            Duration: <strong>@((availability.EndDateTime - availability.StartDateTime).TotalHours) hours</strong>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <form asp-action="BookTrainer" method="post" class="booking-form">
+                <h3><i class="fas fa-book"></i> Complete Your Booking</h3>
+
+                <div class="form-group">
+                    <label for="availabilityId">
+                        <i class="fas fa-user-clock"></i> Select Trainer Availability:
+                    </label>
+                    <select name="availabilityId" id="availabilityId" class="form-control">
+                        @foreach (var availability in Model.TrainerAvailabilities)
+                        {
+                            <option value="@availability.Id">
+                                @availability.Trainer.UserName - @availability.StartDateTime.ToString("MMM dd, HH:mm") to @availability.EndDateTime.ToString("HH:mm")
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventId">
+                        <i class="fas fa-calendar-day"></i> Select Event:
+                    </label>
+                    <select name="eventId" id="eventId" class="form-control">
+                        @foreach (var eve in Model.Events)
+                        {
+                            <option value="@eve.Id">
+                                @eve.Title - @eve.StartDateTime.ToString("MMM dd, HH:mm") to @eve.EndDateTime.ToString("HH:mm")
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-book">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </form>
+        </div>
+
+        <div class="testimonials">
+            <h3><i class="fas fa-quote-right"></i> Success Stories</h3>
+
+            <div class="testimonial-card">
+                <p>"The training program significantly improved our farm's productivity. Our workers are now more efficient and knowledgeable."</p>
+                <small>- John Smith, Farm Manager</small>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"Expert trainers helped us implement best practices in poultry management. Highly recommended!"</p>
+                <small>- Sarah Johnson, Operations Director</small>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            // Add any necessary JavaScript for enhanced interactivity
+        </script>
+    }
+</body>
+</html>

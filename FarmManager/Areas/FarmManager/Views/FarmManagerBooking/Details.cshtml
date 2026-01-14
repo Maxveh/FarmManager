@@ -1,0 +1,60 @@
+﻿@model FarmManager.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<h1>Booking Details</h1>
+
+<div>
+    <h4>Booking</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Booking Date
+        </dt>
+        <dd class="col-sm-10">
+            @Model.VetBookingSlot.StartTime.ToString("yyyy-MM-dd HH:mm")
+        </dd>
+        <dt class="col-sm-2">
+            Status
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.IsPaid ? "Confirmed" : "Pending")
+        </dd>
+        @if (Model.IsPaid)
+        {
+            <dt class="col-sm-2">
+                Confirmation Date
+            </dt>
+            <dd class="col-sm-10">
+                @Model.ConfirmationDate.ToString("yyyy-MM-dd HH:mm")
+            </dd>
+        }
+    </dl>
+</div>
+
+<h4>Services</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Service Type</th>
+            <th>Name</th>
+            <th>Cost</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var service in Model.Services)
+        {
+            <tr>
+                <td>@(service.VaccineType != null ? "Vaccination" : "Checkup")</td>
+                <td>@(service.VaccineType?.Name ?? service.CheckupType.Name)</td>
+                <td>@((service.VaccineType?.Cost ?? service.CheckupType.Cost).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

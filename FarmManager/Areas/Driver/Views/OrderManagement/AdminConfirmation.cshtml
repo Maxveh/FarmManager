@@ -1,0 +1,63 @@
+﻿@model List<Signature>
+
+<h2 class="mb-4">Signatures Pending Confirmation</h2>
+
+@foreach (var signature in Model)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Order ID: @signature.OrderId</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h5>Order Details</h5>
+                    <p><strong>Order Date:</strong> @signature.Order.OrderDate.ToShortDateString()</p>
+                    <p><strong>Customer Name:</strong> @signature.Order.User.UserName</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Delivery Information</h5>
+                    <p><strong>Delivery Date:</strong> @signature.CreatedAt.ToShortDateString()</p>
+                    <p><strong>Driver ID:</strong> @signature.DriverAssign.InspectorId</p>
+                </div>
+            </div>
+
+            <h5>Order Items</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in signature.Order.Items)
+                    {
+                        <tr>
+                            <td>@item.Quantity</td>
+                            <td>@item.PriceAtPurchase.ToString("C")</td>
+                            <td>@((item.Quantity * item.PriceAtPurchase).ToString("C"))</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right"><strong>Total:</strong></td>
+                        <td>@signature.Order.Items.Sum(oi => oi.Quantity * oi.PriceAtPurchase).ToString("C")</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="mt-4">
+                <h5>Recipient Signature</h5>
+                <img src="@signature.SignatureData" alt="Signature" class="img-fluid" style="max-width: 300px;" />
+            </div>
+
+            <form asp-action="ConfirmSignature" method="post" class="mt-3">
+                <input type="hidden" name="id" value="@signature.Id" />
+                <button type="submit" class="btn btn-success">Confirm Signature</button>
+            </form>
+        </div>
+    </div>
+}

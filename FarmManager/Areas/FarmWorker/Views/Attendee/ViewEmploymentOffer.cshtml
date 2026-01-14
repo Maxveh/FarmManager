@@ -1,0 +1,60 @@
+﻿@model List<EmploymentOffer>
+@{
+    ViewData["Title"] = "View Employment Offers";
+}
+
+<h2>Your Employment Offers</h2>
+
+<div class="row">
+    @foreach (var offer in Model)
+    {
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Offer Details</h5>
+                    <p><strong>Offer Date:</strong> @offer.OfferDate.ToShortDateString()</p>
+                    
+                    <p><strong>Offer Letter:</strong></p>
+                    <a href="@Url.Action("DownloadOfferLetter", "Employment", new { id = offer.Id })" class="btn btn-primary">
+                        Download Offer Letter
+                    </a>
+                    
+                    <p><strong>Contract:</strong></p>
+                    <a href="@Url.Action("DownloadContract", "Employment", new { id = offer.Id })" class="btn btn-primary">
+                        Download Contract
+                    </a>
+                    
+                    <p><strong>Status:</strong> 
+                        @if (!offer.IsOfferAccepted)
+                        {
+                            <span class="text-success">Accepted</span>
+                        }
+                        else
+                        {
+                            <span class="text-warning">Pending</span>
+                        }
+                    </p>
+
+                    @if (!offer.IsOfferAccepted)
+                    {
+                        <form asp-action="AcceptOffer" asp-controller="Attendee" method="post">
+                            <input type="hidden" name="offerId" value="@offer.Id" />
+                            <button type="submit" class="btn btn-success">Accept Offer</button>
+                        </form>
+                    }
+                    else if (offer.IsReadyForEmployeeSignature && !offer.IsContractSigned)
+                    {
+                        <p class="text-info">The contract has been signed by the admin and is ready for your signature.</p>
+                        <a href="@Url.Action("SignContract", "Employment", new { id = offer.Id })" class="btn btn-primary">
+                            View and Sign Contract
+                        </a>
+                    }
+                    else if (offer.IsContractSigned)
+                    {
+                        <p class="text-success">You have successfully signed the contract. Welcome to the team!</p>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

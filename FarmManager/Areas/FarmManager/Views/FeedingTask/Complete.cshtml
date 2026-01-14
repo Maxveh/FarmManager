@@ -1,0 +1,41 @@
+﻿@model FarmManager.Models.FeedingTask
+
+<h2>Complete Feeding Task</h2>
+
+<h3>Are you sure you want to complete this task?</h3>
+<div>
+    <h4>Feeding Task</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FeedingSchedule.ChickenGroup.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FeedingSchedule.ChickenGroup.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FeedingSchedule.Feed.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FeedingSchedule.Feed.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FeedingSchedule.QuantityPerFeeding)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FeedingSchedule.QuantityPerFeeding) @Html.DisplayFor(model => model.FeedingSchedule.Unit)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ScheduledTime)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ScheduledTime)
+        </dd>
+    </dl>
+
+    <form asp-action="CompleteTask">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Complete Task" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

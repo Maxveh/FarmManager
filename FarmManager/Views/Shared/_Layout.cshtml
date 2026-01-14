@@ -1,0 +1,477 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using FarmManager.Utility
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject IMessageService MessageService
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FarmManager</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FarmManager.styles.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --bg-color: #f5f7f9;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #2c3e50;
+            --text-secondary: #576574;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-primary);
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            background-color: var(--nav-bg) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            margin: 0 2px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-color) !important;
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        .navbar-nav .active {
+            color: var(--accent-color) !important;
+        }
+
+        /* Dropdown Styles */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1.5rem;
+            color: var(--text-secondary);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--accent-color);
+        }
+
+        .dropdown-divider {
+            margin: 0.5rem 0;
+        }
+
+        /* Message Badge */
+        .badge.bg-danger {
+            background-color: #e74c3c !important;
+            padding: 0.25rem 0.5rem;
+        }
+
+        /* Container Styles */
+        .container {
+            max-width: 1400px;
+            padding: 0 2rem;
+        }
+
+        /* Main Content Area */
+        main {
+            min-height: calc(100vh - 180px);
+            padding: 2rem 0;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--nav-bg);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* Responsive Adjustments */
+        @@media (max-width: 992px) {
+            .navbar-nav {
+                padding: 1rem 0;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 0.7rem 1rem;
+            }
+
+            .dropdown-menu {
+                border: none;
+                background-color: rgba(39, 174, 96, 0.05);
+                box-shadow: none;
+            }
+        }
+
+        /* Utility Classes */
+        .shadow-sm {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #219a52;
+            border-color: #219a52;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-leaf me-2"></i>FarmManager
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Keep all your existing menu items here, just add icons to them -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="FarmManager" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home me-1"></i>Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="FarmManager" asp-controller="Home" asp-action="Privacy">
+                                <i class="fas fa-shield-alt me-1"></i>Privacy
+                            </a>
+                        </li>
+                       
+                        
+                        @if (User.IsInRole(SD.Role_Vet))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-stethoscope me-1"></i>Vet Services
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="Vet" asp-controller="VetBooking" asp-action="Index">Booking Slots</a></li>
+                                    <li><a class="dropdown-item" asp-area="Vet" asp-controller="VaccineType" asp-action="Index">Vaccines</a></li>
+                                    <li><a class="dropdown-item" asp-area="Vet" asp-controller="CheckupType" asp-action="Index">Checkup Types</a></li>
+                                    <li><a class="dropdown-item" asp-area="Vet" asp-controller="Dashboard" asp-action="Index">Completed Visits</a></li>
+                                </ul>
+                            </li>
+                        }
+                        @if (User.IsInRole(SD.Role_Vet))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Vet" asp-controller="VetBooking" asp-action="Index">
+                                    <i class="fas fa-calendar-check me-1"></i>Booking-Slots
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-syringe me-1"></i>Vaccines and Check-Ups
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="Vet" asp-controller="VaccineType" asp-action="Index">
+                                            <i class="fas fa-prescription-bottle-alt me-1"></i>Vaccines
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="Vet" asp-controller="CheckupType" asp-action="Index">
+                                            <i class="fas fa-stethoscope me-1"></i>Checkup-Type
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Vet" asp-controller="Dashboard" asp-action="Index">
+                                    <i class="fas fa-clipboard-check me-1"></i>Completed Visits
+                                </a>
+                            </li>
+                        }
+
+                        <!-- Farm Manager Role Menu Items -->
+                        @if (User.IsInRole(SD.Role_FarmManager))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Admin" asp-action="Dashboard">
+                                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Admin" asp-action="ManageApplications">
+                                    <i class="fas fa-tasks me-1"></i>Manage Applications
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Admin" asp-action="CreateEvent">
+                                    <i class="fas fa-calendar-plus me-1"></i>Schedule Event
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Admin" asp-action="BookTrainer">
+                                    <i class="fas fa-chalkboard-teacher me-1"></i>Booking Trainer
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-file-contract me-1"></i>Contracts & Offers
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmManager" asp-controller="Admin" asp-action="PassedAttendees">
+                                            <i class="fas fa-user-check me-1"></i>Passed Attendees
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmManager" asp-controller="Admin" asp-action="ViewContracts">
+                                            <i class="fas fa-file-signature me-1"></i>View Contracts
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmManager" asp-controller="FeedingSchedule" asp-action="Index">
+                                            <i class="fas fa-utensils me-1"></i>Feeding Schedule
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        <!-- Farm Worker Role Menu Items -->
+                        @if (User.IsInRole(SD.Role_FarmWorker))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmWorker" asp-controller="Attendee" asp-action="Apply">
+                                    <i class="fas fa-file-alt me-1"></i>Employment Application
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmWorker" asp-controller="Attendee" asp-action="ApplicationStatus">
+                                    <i class="fas fa-hourglass-half me-1"></i>Application Status
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmWorker" asp-controller="Attendee" asp-action="Events">
+                                    <i class="fas fa-calendar-alt me-1"></i>Scheduled Events
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-clipboard-list me-1"></i>Tasks & Schedules
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmWorker" asp-controller="Attendee" asp-action="MyTickets">
+                                            <i class="fas fa-ticket-alt me-1"></i>My Tickets
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmWorker" asp-controller="Attendee" asp-action="MyResults">
+                                            <i class="fas fa-star me-1"></i>My Results
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmWorker" asp-controller="Attendee" asp-action="MyTasks">
+                                            <i class="fas fa-tasks me-1"></i>My Tasks
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmWorker" asp-controller="Attendee" asp-action="ViewEmploymentOffer">
+                                            <i class="fas fa-file-contract me-1"></i>My Offers
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmWorker" asp-controller="Attendee" asp-action="ViewContract">
+                                            <i class="fas fa-file-signature me-1"></i>View Contract
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmWorker" asp-controller="Attendee" asp-action="ViewCertificates">
+                                            <i class="fas fa-certificate me-1"></i>View Certificates
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="FeedingTask" asp-action="DailyTasks">
+                                    <i class="fas fa-clock me-1"></i>Daily Tasks
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="FeedingTask" asp-action="Index">
+                                    <i class="fas fa-calendar-week me-1"></i>Schedules
+                                </a>
+                            </li>
+                        }
+
+                        <!-- Trainer Role Menu Items -->
+                        @if (User.IsInRole(SD.Role_Trainer))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Trainer" asp-action="CreateAvailability">
+                                    <i class="fas fa-clock me-1"></i>Schedule Availability
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Trainer" asp-action="MyAvailabilities">
+                                    <i class="fas fa-calendar-check me-1"></i>My Availabilities
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Trainer" asp-action="PendingBookings">
+                                    <i class="fas fa-bookmark me-1"></i>Bookings
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-tasks me-1"></i>Tasks and Schedules
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmManager" asp-controller="Trainer" asp-action="ApprovedEvents">
+                                            <i class="fas fa-check-circle me-1"></i>Approved Events
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmManager" asp-controller="Trainer" asp-action="TasksWithSubmissions">
+                                            <i class="fas fa-file-upload me-1"></i>Submissions
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="dropdown-item" asp-area="FarmManager" asp-controller="Trainer" asp-action="PassedEmployees">
+                                            <i class="fas fa-user-graduate me-1"></i>Passed Employees
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        <!-- Supplier Role Menu Items -->
+                        @if (User.IsInRole(SD.Role_Supplier))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Supplier" asp-controller="Supplier" asp-action="Dashboard">
+                                    <i class="fas fa-tachometer-alt me-1"></i>Supplier Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="FarmManager" asp-controller="Checkout" asp-action="AdminDashboard">
+                                    <i class="fas fa-money-bill-wave me-1"></i>Payments
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Driver" asp-controller="OrderManagement" asp-action="Index">
+                                    <i class="fas fa-truck me-1"></i>Farm Orders
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Driver" asp-controller="OrderManagement" asp-action="AdminConfirmation">
+                                    <i class="fas fa-check-circle me-1"></i>Confirm Delivery
+                                </a>
+                            </li>
+                        }
+
+                        <!-- Driver Role Menu Items -->
+                        @if (User.IsInRole(SD.Role_Driver))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Driver" asp-controller="OrderManagement" asp-action="Index">
+                                    <i class="fas fa-box me-1"></i>View Orders
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Driver" asp-controller="Assignments" asp-action="DriverAssignments">
+                                    <i class="fas fa-tasks me-1"></i>Daily-Tasks
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Driver" asp-controller="OrderManagement" asp-action="AcceptedAssignments">
+                                    <i class="fas fa-truck-loading me-1"></i>Complete Delivery
+                                </a>
+                            </li>
+                        }
+
+                        <!-- Continue with all your existing role-based menu items -->
+                        <!-- Just add appropriate Font Awesome icons to each menu item -->
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                @{
+                                    var userId = UserManager.GetUserId(User);
+                                    var unreadCount = await MessageService.GetUnreadMessageCount(userId);
+                                }
+                                <a class="nav-link" asp-area="Supplier" asp-controller="Message" asp-action="Index">
+                                    <i class="fas fa-envelope me-1"></i>Messages
+                                    @if (unreadCount > 0)
+                                    {
+                                        <span class="badge bg-danger">@unreadCount</span>
+                                    }
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container" style="margin-top: 80px">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <span>&copy; @DateTime.Now.Year - FarmManager - Built with <i class="fas fa-heart text-danger"></i></span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy" class="ms-2">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

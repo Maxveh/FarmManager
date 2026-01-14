@@ -1,0 +1,36 @@
+﻿@model IEnumerable<FarmManager.Models.Certificate>
+
+<h2>Your Certificates</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Certificate Number</th>
+            <th>Award Title</th>
+            <th>Issue Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var certificate in Model)
+        {
+            <tr>
+                <td>@certificate.CertificateNumber</td>
+                <td>@certificate.AwardTitle</td>
+                <td>@certificate.IssueDate.ToShortDateString()</td>
+                <td>
+                    <a asp-action="DownloadCertificate" asp-route-certificateId="@certificate.Id" class="btn btn-primary">Download</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>You don't have any certificates yet.</p>
+}
+
+<div>
+    <a asp-action="Index" asp-controller="Home">Back to Home</a>
+</div>

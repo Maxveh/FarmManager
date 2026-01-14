@@ -1,0 +1,37 @@
+﻿@model IEnumerable<FarmManager.Models.Booking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h1>My Bookings</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Booking Date</th>
+            <th>Status</th>
+            <th>Services</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.VetBookingSlot.StartTime.ToString("yyyy-MM-dd HH:mm")
+                </td>
+                <td>
+                    @(item.IsPaid ? "Confirmed" : "Pending")
+                </td>
+                <td>
+                    @string.Join(", ", item.Services.Select(s => s.VaccineType?.Name ?? s.CheckupType.Name))
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

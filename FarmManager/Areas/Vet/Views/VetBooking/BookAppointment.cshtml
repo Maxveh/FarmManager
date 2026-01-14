@@ -1,0 +1,41 @@
+﻿@model List<VetBookingSlot>
+
+<h2>Available Booking Slots</h2>
+
+@foreach (var slot in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">@slot.StartTime.ToString("g") - @slot.EndTime.ToString("g")</h5>
+            <p class="card-text">Frequency: @slot.Frequency</p>
+            @using (Html.BeginForm("BookAppointment", "VetBooking", FormMethod.Post))
+            {
+                <input type="hidden" name="slotId" value="@slot.Id" />
+                <div class="form-group">
+                    <label>Select Services:</label>
+                    @foreach (var vaccineType in ViewBag.VaccineTypes)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="services[@vaccineType.Id].VaccineTypeId" value="@vaccineType.Id" id="vaccine@(vaccineType.Id)" />
+                            <label class="form-check-label" for="vaccine@(vaccineType.Id)">
+                                @vaccineType.Name - $@vaccineType.Cost
+                            </label>
+                            <input type="number" name="services[@vaccineType.Id].AnimalCount" placeholder="Number of animals" class="form-control" />
+                        </div>
+                    }
+                    @foreach (var checkupType in ViewBag.CheckupTypes)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="services[@checkupType.Id].CheckupTypeId" value="@checkupType.Id" id="checkup@(checkupType.Id)" />
+                            <label class="form-check-label" for="checkup@(checkupType.Id)">
+                                @checkupType.Name - $@checkupType.Cost
+                            </label>
+                            <input type="number" name="services[@checkupType.Id].AnimalCount" placeholder="Number of animals" class="form-control" />
+                        </div>
+                    }
+                </div>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+            }
+        </div>
+    </div>
+}

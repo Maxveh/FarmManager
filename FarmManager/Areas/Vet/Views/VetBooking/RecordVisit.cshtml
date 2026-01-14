@@ -1,0 +1,41 @@
+﻿@model VetVisitRecord
+
+<h2>Record Visit</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+
+    @Html.HiddenFor(model => model.BookingId)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Notes)
+        @Html.TextAreaFor(model => model.Notes, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Notes)
+    </div>
+
+    <h4>Vaccination Records</h4>
+    @for (int i = 0; i < ViewBag.Booking.Services.Count; i++)
+    {
+        var service = ViewBag.Booking.Services[i];
+        if (service.VaccineType != null)
+        {
+            <div class="form-group">
+                <label>@service.VaccineType.Name</label>
+                <input type="hidden" name="VaccinationRecords[@i].VaccineTypeId" value="@service.VaccineTypeId" />
+                <input type="number" name="VaccinationRecords[@i].AnimalCount" class="form-control" placeholder="Number of animals vaccinated" />
+            </div>
+        }
+    }
+
+    <div class="form-group">
+        <div class="checkbox">
+            <label>
+                @Html.CheckBoxFor(model => model.IsCompleted) Completed
+            </label>
+        </div>
+    </div>
+
+    <input type="submit" value="Save" class="btn btn-primary" />
+}
+

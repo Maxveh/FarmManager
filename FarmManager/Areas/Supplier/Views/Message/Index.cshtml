@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Message>
+
+<h2>Messages</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>From</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var message in Model)
+        {
+            <tr class="@(!message.IsRead ? "font-weight-bold" : "")">
+                <td>@message.Subject</td>
+                <td>@message.Sender.UserName</td>
+                <td>@message.SentDate.ToString("g")</td>
+                <td>@(message.IsRead ? "Read" : "Unread")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@message.Id" class="btn btn-sm btn-info">View</a>
+                    @if (!message.IsRead)
+                    {
+                        <form asp-action="MarkAsRead" asp-route-id="@message.Id" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-success">Mark as Read</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

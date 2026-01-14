@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f7fa 0%, #e8f1f5 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .status-container {
+            padding: 2rem 0;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .status-header {
+            background: linear-gradient(45deg, #2c7be5 0%, #1a68d1 100%);
+            color: white;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .status-badge {
+            font-size: 1.1rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .badge-pending {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .badge-approved {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-declined {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-body {
+            padding: 2rem;
+        }
+
+        .info-section {
+            margin-bottom: 2rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            padding: 1rem 0;
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #e9ecef;
+        }
+
+            .timeline-item.active {
+                border-left: 2px solid #2c7be5;
+            }
+
+        .timeline-dot {
+            position: absolute;
+            left: -8px;
+            top: 1.5rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #e9ecef;
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: #2c7be5;
+        }
+
+        .document-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .next-steps {
+            background: #e8f4ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h2>Application Status</h2>
+                            <p>Application ID: @Model.Id</p>
+                            @{
+                                var badgeClass = Model.ApplicationStatus switch
+                                {
+                                    ApplicationStatu.Pending => "badge-pending",
+                                    ApplicationStatu.Approved => "badge-approved",
+                                    ApplicationStatu.Declined => "badge-declined",
+                                    _ => "badge-pending"
+                                };
+                            }
+                            <span class="status-badge @badgeClass">
+                                @Model.ApplicationStatus.ToString().ToUpper()
+                            </span>
+                        </div>
+
+                        <div class="status-body">
+                            <div class="info-section">
+                                <h4 class="text-primary mb-3">Personal Information</h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Name:</strong> @Model.Name @Model.LastName</p>
+                                        <p><strong>Date of Birth:</strong> @Model.DateOfBirth.ToString("MMMM dd, yyyy")</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Location:</strong> @Model.City, @Model.State</p>
+                                        <p><strong>Address:</strong> @Model.Address</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h4 class="text-primary mb-3">Application Timeline</h4>
+                                <div class="timeline">
+                                    <div class="timeline-item active">
+                                        <div class="timeline-dot"></div>
+                                        <h5>Application Submitted</h5>
+                                        <p class="text-muted">Your application has been received and is under review.</p>
+                                    </div>
+                                    <div class="timeline-item @(Model.ApplicationStatus == ApplicationStatu.Approved ? "active" : "")">
+                                        <div class="timeline-dot"></div>
+                                        <h5>Document Verification Done</h5>
+                                        <p class="text-muted">Our team has reviewed your submitted documents, you can proceed</p>
+                                    </div>
+                                  @*   <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <h5>Final Decision</h5>
+                                        <p class="text-muted">You will be notified once a decision has been made.</p>
+                                    </div> *@
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h4 class="text-primary mb-3">Submitted Documents</h4>
+                                <div class="document-card">
+                                    <i class="fas fa-file-pdf me-2"></i>
+                                    <span>Curriculum Vitae (CV)</span>
+                                    @if (!string.IsNullOrEmpty(Model.CVFilePath))
+                                    {
+                                        <span class="badge bg-success ms-2">Uploaded</span>
+                                    }
+                                </div>
+                                <div class="document-card">
+                                    <i class="fas fa-file-alt me-2"></i>
+                                    <span>Additional Documents</span>
+                                    @if (!string.IsNullOrEmpty(Model.DocumentFilePath))
+                                    {
+                                        <span class="badge bg-success ms-2">Uploaded</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="next-steps">
+                                <h4 class="text-primary mb-3">Next Steps</h4>
+                                @switch (Model.ApplicationStatus)
+                                {
+                                    case ApplicationStatu.Pending:
+                                        <p>Your application is currently under review. Our team typically processes applications within 5-7 business days. You will receive an email notification once a decision has been made.</p>
+                                        break;
+                                    case ApplicationStatu.Approved:
+                                        <p>Congratulations! Your application has been approved. Please check your email for further instructions about the training program.</p>
+                                        <a asp-action="Events" class="btn btn-primary mt-3">View Available Training Events</a>
+                                        break;
+                                    case ApplicationStatu.Declined:
+                                        <p>Unfortunately, your application was not successful at this time. You may apply again for future training opportunities after 3 months.</p>
+                                        break;
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

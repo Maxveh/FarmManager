@@ -1,0 +1,34 @@
+﻿@model FarmManager.Models.FeedingSchedule
+
+<h2>Create New Feeding Schedule</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="ChickenGroupId" class="control-label"></label>
+        <select asp-for="ChickenGroupId" class="form-control" asp-items="ViewBag.ChickenGroups"></select>
+    </div>
+    <div class="form-group">
+        <label asp-for="FeedId" class="control-label"></label>
+        <select asp-for="FeedId" class="form-control" asp-items="ViewBag.Feeds"></select>
+    </div>
+    <div class="form-group">
+        <label asp-for="Frequency" class="control-label"></label>
+        <select asp-for="Frequency" class="form-control">
+            <option value="Daily">Daily</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label asp-for="Unit" class="control-label"></label>
+        <input asp-for="Unit" class="form-control" />
+        <span asp-validation-for="Unit" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

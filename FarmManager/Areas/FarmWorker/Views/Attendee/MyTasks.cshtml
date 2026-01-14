@@ -1,0 +1,165 @@
+﻿@model List<FarmManager.Models.Taskk>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .task-container {
+            background-color: #f8f9fc;
+            min-height: 100vh;
+            padding: 2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #1a4f7c 0%, #2d7eb4 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #1a4f7c;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .tasks-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+            .task-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .task-title {
+            color: #1a4f7c;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .task-time {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .task-description {
+            color: #4b5563;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .view-button {
+            background-color: #1a4f7c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+            .view-button:hover {
+                background-color: #15436a;
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 8px;
+            color: #64748b;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff7ed;
+            color: #c2410c;
+        }
+    </style>
+</head>
+<body>
+    <div class="task-container">
+        <div class="welcome-section">
+            <h1>Assessment Tasks Portal</h1>
+            <p>Welcome to the Poultry Farm Assessment Center. Complete these tasks to demonstrate your expertise and qualifications for the position.</p>
+        </div>
+
+        <div class="instructions-card">
+            <h2>Important Instructions</h2>
+            <ul>
+                <li>Please ensure you have a stable internet connection before starting any task.</li>
+                <li>Each task must be completed within the specified time frame.</li>
+                <li>Read all instructions carefully before beginning.</li>
+                <li>You cannot pause or restart a task once started.</li>
+                <li>Ensure you're in a quiet environment free from distractions.</li>
+            </ul>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="tasks-grid">
+                @foreach (var task in Model)
+                {
+                    <div class="task-card">
+                        <div class="task-header">
+                            <span class="task-title">@task.Title</span>
+                            <span class="status-badge status-pending">Pending</span>
+                        </div>
+
+                        <div class="task-time">
+                            <div>Start: @task.StartTime.ToString("MMM dd, yyyy HH:mm")</div>
+                            <div>End: @task.EndTime.ToString("MMM dd, yyyy HH:mm")</div>
+                        </div>
+
+                        <p class="task-description">@task.Description</p>
+
+                        <a href="@Url.Action("TaskDetails", "Attendee", new { id = task.Id })" class="view-button">
+                            Begin Task
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h2>No Tasks Assigned</h2>
+                <p>You currently have no assigned assessment tasks. Please check back later or contact your coordinator.</p>
+            </div>
+        }
+    </div>
+</body>
+</html>

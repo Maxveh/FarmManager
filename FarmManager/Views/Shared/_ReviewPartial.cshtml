@@ -1,0 +1,10 @@
+﻿@model Review
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.User.UserName</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Rating: @Model.Rating / 5</h6>
+        <p class="card-text">@Model.Comment</p>
+        <footer class="blockquote-footer">Posted on @Model.CreatedAt.ToShortDateString()</footer>
+    </div>
+</div>

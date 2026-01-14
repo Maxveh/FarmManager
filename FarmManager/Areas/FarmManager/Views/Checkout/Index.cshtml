@@ -1,0 +1,40 @@
+﻿@model ShoppingCart
+
+<h2>Checkout</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.StockItem.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.StockItem.Price.ToString("C")</td>
+                <td>@((item.Quantity * item.StockItem.Price).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-right"><strong>Total:</strong></td>
+            <td><strong>@Model.Items.Sum(i => i.Quantity * i.StockItem.Price).ToString("C")</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<form asp-action="PlaceOrder" method="post">
+    <div class="form-group">
+        <label for="ShippingAddress">Shipping Address</label>
+        <textarea name="ShippingAddress" class="form-control" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Place Order</button>
+</form>
+

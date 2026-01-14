@@ -1,0 +1,198 @@
+﻿@model ApplicationEmployee
+@{
+    ViewData["Title"] = "Poultry Training Application";
+}
+
+<div class="application-container" style="background: linear-gradient(135deg, #f4f7f6 0%, #e8f0ee 100%);">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white p-4">
+                        <h2 class="mb-0">Poultry Training Application</h2>
+                        <p class="mb-0 mt-2 opacity-75">Complete the form below to apply for the poultry farming training event</p>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <form asp-action="Apply" enctype="multipart/form-data">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                            <!-- Personal Information Section -->
+                            <div class="section-container mb-4">
+                                <h5 class="text-primary mb-3">Personal Information</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Name" class="form-label">First Name</label>
+                                        <input asp-for="Name" class="form-control" placeholder="Enter your first name" />
+                                        <span asp-validation-for="Name" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="LastName" class="form-label">Last Name</label>
+                                        <input asp-for="LastName" class="form-control" placeholder="Enter your last name" />
+                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Address Section -->
+                            <div class="section-container mb-4">
+                                <h5 class="text-primary mb-3">Contact Information</h5>
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <label asp-for="Address" class="form-label">Street Address</label>
+                                        <input asp-for="Address" class="form-control" placeholder="Enter your street address" />
+                                        <span asp-validation-for="Address" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="City" class="form-label">City</label>
+                                        <input asp-for="City" class="form-control" placeholder="Enter your city" />
+                                        <span asp-validation-for="City" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label asp-for="State" class="form-label">State/Province</label>
+                                        <input asp-for="State" class="form-control" placeholder="Enter your state" />
+                                        <span asp-validation-for="State" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-2 mb-3">
+                                        <label asp-for="PostalCode" class="form-label">Postal Code</label>
+                                        <input asp-for="PostalCode" class="form-control" placeholder="Code" />
+                                        <span asp-validation-for="PostalCode" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="section-container mb-4">
+                                <h5 class="text-primary mb-3">Additional Information</h5>
+                                <div class="mb-3">
+                                    <div class="form-check custom-checkbox">
+                                        <input class="form-check-input" asp-for="HasDisability" id="hasDisability" />
+                                        <label class="form-check-label" for="hasDisability">
+                                            Do you have any disabilities that require special accommodation?
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="section-container mb-4">
+                                <h5 class="text-primary mb-3">Additional Details</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                                        <input asp-for="DateOfBirth" class="form-control" type="date" />
+                                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Document Upload Section -->
+                            <div class="section-container mb-4">
+                                <h5 class="text-primary mb-3">Required Documents</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="upload-container p-3 bg-light rounded">
+                                            <label for="cv" class="form-label">
+                                                <i class="fas fa-file-alt text-primary me-2"></i>Curriculum Vitae (CV)
+                                            </label>
+                                            <input type="file" id="cv" name="cv" class="form-control"
+                                                   accept=".pdf,.doc,.docx" />
+                                            <small class="text-muted d-block mt-2">
+                                                Accepted formats: PDF, DOC, DOCX (Max 5MB)
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="upload-container p-3 bg-light rounded">
+                                            <label for="document" class="form-label">
+                                                <i class="fas fa-file-upload text-primary me-2"></i>Additional Documents
+                                            </label>
+                                            <input type="file" id="document" name="document" class="form-control"
+                                                   accept=".pdf,.doc,.docx" />
+                                            <small class="text-muted d-block mt-2">
+                                                Accepted formats: PDF, DOC, DOCX (Max 5MB)
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Application
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .application-container {
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .card {
+        background: #ffffff;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(45deg, #2c7be5 0%, #1a68d1 100%);
+        border-bottom: none;
+    }
+
+    .section-container {
+        padding: 1rem;
+        background-color: #fbfbfb;
+        border-radius: 10px;
+    }
+
+    .upload-container {
+        border: 2px dashed #dee2e6;
+        transition: all 0.3s ease;
+    }
+
+        .upload-container:hover {
+            border-color: #2c7be5;
+            background-color: #f8f9fa;
+        }
+
+    .form-control {
+        border: 1px solid #dee2e6;
+        padding: 0.75rem;
+        border-radius: 7px;
+    }
+
+        .form-control:focus {
+            border-color: #2c7be5;
+            box-shadow: 0 0 0 0.2rem rgba(44, 123, 229, 0.25);
+        }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #2c7be5 0%, #1a68d1 100%);
+        border: none;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(44, 123, 229, 0.2);
+        }
+
+    .custom-checkbox .form-check-input:checked {
+        background-color: #2c7be5;
+        border-color: #2c7be5;
+    }
+
+    .text-primary {
+        color: #2c7be5 !important;
+    }
+</style>
+
+<!-- Add Font Awesome for ic

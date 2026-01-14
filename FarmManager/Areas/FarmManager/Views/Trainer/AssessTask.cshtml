@@ -1,0 +1,33 @@
+﻿@model TaskSubmission
+@{
+    ViewData["Title"] = "Assess Task";
+}
+
+<h1>Assess Task</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Task.Title</h5>
+        <p class="card-text">@Model.Task.Description</p>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">Submission</h5>
+        <p class="card-text">@Model.SubmissionContent</p>
+    </div>
+</div>
+
+<form asp-action="AssessTask">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label asp-for="Grade" class="control-label"></label>
+        <input asp-for="Grade" class="form-control" />
+        <span asp-validation-for="Grade" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Submit Assessment" class="btn btn-primary" />
+    </div>
+</form>
+

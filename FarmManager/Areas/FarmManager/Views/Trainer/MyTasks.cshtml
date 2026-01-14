@@ -1,0 +1,41 @@
+﻿@model List<Taskk>
+
+<h2>My Tasks</h2>
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Event</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Total Marks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model)
+            {
+                <tr>
+                    <td>@task.Title</td>
+                    <td>@task.Event.Title</td>
+                    <td>@task.StartTime.ToString("g")</td>
+                    <td>@task.EndTime.ToString("g")</td>
+                    <td>@task.TotalMarks</td>
+                    <td>
+                        <a asp-action="TaskDetails" asp-route-id="@task.Id" class="btn btn-primary btn-sm">Details</a>
+                        <a asp-action="ReviewSubmissions" asp-route-taskId="@task.Id" class="btn btn-info btn-sm">Review Submissions</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>You haven't created any tasks yet.</p>
+}
+
+<a asp-action="CreateTask" class="btn btn-success">Create New Task</a>

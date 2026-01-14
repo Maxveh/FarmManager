@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Signature Confirmation";
+}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card text-center shadow-lg p-4" style="max-width: 700px; border-radius: 15px; background-color: rgba(0, 0, 0, 0.7);">
+        <div class="writing-animation">
+            <h1 class="display-6 mb-4" style="color: #FFD700;">Signature Confirmation Successful!</h1>
+            <p class="lead" style="color: #00FF7F;">Signature confirmation was successful.</p>
+            <p class="lead" style="color: #1E90FF;">Also, check customer ratings for our services.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .writing-animation {
+        position: relative;
+        font-family: 'Dancing Script', cursive;
+    }
+
+        .writing-animation h1, .writing-animation p {
+            opacity: 0;
+            animation: write-text 3s ease-in-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .writing-animation p {
+            animation-delay: 2s;
+        }
+
+    @@keyframes write-text {
+        0% {
+            width: 0;
+            opacity: 0;
+        }
+
+        50% {
+            width: 50%;
+            opacity: 0.5;
+        }
+
+        100% {
+            width: 100%;
+            opacity: 1;
+        }
+    }
+
+    .card {
+        padding: 40px;
+        border-radius: 15px;
+    }
+
+    /* Responsiveness */
+    @@media (max-width: 768px) {
+        .card {
+            padding: 25px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .card {
+            padding: 20px;
+        }
+    }
+
+    /* Pen SVG Animation */
+    .pen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50px;
+        height: 50px;
+        background-image: url('/images/pen.svg'); /* Replace with the path to your pen SVG */
+        background-size: cover;
+        animation: move-pen 3s ease-in-out forwards;
+        animation-delay: 0.5s;
+    }
+
+    @@keyframes move-pen {
+        from {
+            transform: translateX(-100px);
+        }
+
+        to {
+            transform: translateX(100%);
+        }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">

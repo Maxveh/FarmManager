@@ -1,0 +1,124 @@
+﻿@model FarmManager.ViewModels.TaskDetailsViewModel
+
+<!-- Styling for professional look -->
+<style>
+    .task-details-header {
+        font-family: 'Times New Roman', Times, serif;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #ddd;
+    }
+
+        .task-details-header h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    .task-metadata {
+        font-size: 1rem;
+        color: #666;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .question-container {
+        margin-bottom: 20px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+
+    .question-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .question-type, .question-marks {
+        font-size: 1rem;
+        font-style: italic;
+        color: #888;
+        margin-bottom: 5px;
+    }
+
+    .options-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+        .options-list li {
+            padding: 8px;
+            font-size: 1rem;
+            background-color: #fff;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            margin-bottom: 5px;
+        }
+
+            .options-list li.correct {
+                font-weight: bold;
+                color: #28a745;
+            }
+
+    .task-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+    }
+
+        .task-buttons a {
+            padding: 10px 20px;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+    .btn-back {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-edit {
+        background-color: #6c757d;
+        color: white;
+    }
+</style>
+
+<div class="task-details-header">
+    <h2>Task: @Model.Title</h2>
+    <div class="task-metadata">
+        <p>Start Time: @Model.StartTime.ToString("g") | End Time: @Model.EndTime.ToString("g")</p>
+        <p>Total Marks: @Model.Questions.Sum(q => q.Marks)</p>
+    </div>
+</div>
+
+<h3>Questions</h3>
+
+@foreach (var question in Model.Questions)
+{
+    <div class="question-container">
+        <div class="question-title">Q: @question.QuestionText</div>
+        <div class="question-type">Type: @question.Type</div>
+        <div class="question-marks">Marks: @question.Marks</div>
+
+        @if (question.Type == QuestionType.MultipleChoice)
+        {
+            <ul class="options-list">
+                @foreach (var option in question.Options)
+                {
+                    <li class="@(option.IsCorrect ? "correct" : "")">@option.OptionText</li>
+                }
+            </ul>
+        }
+        else if (question.Type == QuestionType.TrueFalse)
+        {
+            <p>Correct Answer: @(question.Options.FirstOrDefault(o => o.IsCorrect)?.IsCorrect == true ? "True" : "False")</p>
+        }
+    </div>
+}
+
+<div class="task-buttons">
+    <a asp-action="MyTasks" class="btn-back">Back to My Tasks</a>
+    <a asp-action="EditTask" asp-route-id="@Model.TaskId" class="btn-edit">Edit Task</a>
+</div>
